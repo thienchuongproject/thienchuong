@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc chia sẻ | Thiên Chương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skySoft: '#DCEEFB',
+            skyPale: '#EEF7FD',
+            skyMist: '#B8DCF5',
+            skyDeep: '#4B7FA3',
+            cream: '#FCF9F2',
+            creamDark: '#F4EFE3',
+            ink: '#2E4052',
+            inkSoft: '#5A7085',
+            daisyGold: '#E8C56E',
+          },
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 14px 36px -12px rgba(75, 127, 163, 0.16)',
+            card: '0 8px 24px -8px rgba(46, 64, 82, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FCF9F2;
+      color: #2E4052;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(220, 238, 251, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(184, 220, 245, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(220, 238, 251, 0.55) 0%, transparent 48%);
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-skySoft selection:text-ink">
+
+  <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-skyMist/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-skySoft flex items-center justify-center border border-skyMist/70 shadow-sm group-hover:scale-105 transition">
+            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" aria-hidden="true">
+              <g fill="#FFFFFF" stroke="#DCEEFB" stroke-width="1">
+                <ellipse cx="32" cy="14" rx="6" ry="12"/><ellipse cx="32" cy="50" rx="6" ry="12"/>
+                <ellipse cx="14" cy="32" rx="12" ry="6"/><ellipse cx="50" cy="32" rx="12" ry="6"/>
+                <ellipse cx="19" cy="19" rx="6" ry="11" transform="rotate(-45 19 19)"/>
+                <ellipse cx="45" cy="45" rx="6" ry="11" transform="rotate(-45 45 45)"/>
+                <ellipse cx="45" cy="19" rx="6" ry="11" transform="rotate(45 45 19)"/>
+                <ellipse cx="19" cy="45" rx="6" ry="11" transform="rotate(45 19 45)"/>
+              </g>
+              <circle cx="32" cy="32" r="8" fill="#E8C56E"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink leading-none">Thiên Chương</span>
+            <span class="block text-[10px] sm:text-[11px] text-inkSoft tracking-wide mt-0.5">Góp nhặt ngàn trang, mở lối muôn phương</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium" aria-label="Điều hướng chính">
+          <a href="index.html" class="px-4 py-2 rounded-full text-inkSoft hover:bg-skySoft/70 hover:text-ink transition">Trang chủ</a>
+          <a href="kham-pha.html" class="px-4 py-2 rounded-full text-inkSoft hover:bg-skySoft/70 hover:text-ink transition">Khám phá sách</a>
+          <a href="goi-y.html" class="px-4 py-2 rounded-full text-inkSoft hover:bg-skySoft/70 hover:text-ink transition">Gợi ý sách</a>
+          <a href="chia-se.html" class="px-4 py-2 rounded-full bg-skyDeep text-white shadow-sm">Góc chia sẻ</a>
+        </nav>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu điều hướng" class="md:hidden p-2 rounded-xl bg-skyPale text-ink border border-skyMist/60 hover:bg-skySoft transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-skyMist/50 bg-cream/95 backdrop-blur-md">
+      <div class="px-4 py-3 space-y-1 text-sm font-medium">
+        <a href="index.html" class="block px-4 py-2.5 rounded-xl text-inkSoft hover:bg-skySoft/50 hover:text-ink transition">Trang chủ</a>
+        <a href="kham-pha.html" class="block px-4 py-2.5 rounded-xl text-inkSoft hover:bg-skySoft/50 hover:text-ink transition">Khám phá sách</a>
+        <a href="goi-y.html" class="block px-4 py-2.5 rounded-xl text-inkSoft hover:bg-skySoft/50 hover:text-ink transition">Gợi ý sách</a>
+        <a href="chia-se.html" class="block px-4 py-2.5 rounded-xl bg-skySoft text-ink font-semibold">Góc chia sẻ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-semibold uppercase tracking-widest text-skyDeep">Đồng sáng tạo cộng đồng</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">Góc chia sẻ</h1>
+        <p class="text-sm sm:text-base text-inkSoft mt-2.5">
+          Đọc những cảm nhận mẫu do dự án biên tập và gửi bài đóng góp của bạn qua biểu mẫu Google Form chính thức.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <article class="glass-card rounded-3xl p-6 border border-skyMist/70 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyDeep text-[11px] font-medium">Bài mẫu biên tập</span>
+              <span class="text-xs text-inkSoft">Cảm nhận sách</span>
+            </div>
+            <h2 class="font-serif text-lg font-semibold text-ink">Lão Hạc — Nỗi đau thầm lặng và lòng tự trọng sáng trong</h2>
+            <p class="text-sm text-inkSoft mt-3 leading-relaxed">
+              "Đọc lại Lão Hạc ở tuổi học sinh cấp ba, mình thấm thía hơn sự giằng xé của người cha nghèo giữ trọn mảnh vườn cho con. Ngòi bút của Nam Cao mộc mạc mà lay động lạ thường."
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-skyMist/50 flex items-center justify-between text-xs text-inkSoft">
+            <span class="font-medium text-ink">Bút danh: Mây Nhỏ</span>
+            <span>Nam Cao</span>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 border border-skyMist/70 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyDeep text-[11px] font-medium">Bài mẫu biên tập</span>
+              <span class="text-xs text-inkSoft">Giới thiệu sách</span>
+            </div>
+            <h2 class="font-serif text-lg font-semibold text-ink">Tôi Thấy Hoa Vàng Trên Cỏ Xanh — Một miền ký ức dịu êm</h2>
+            <p class="text-sm text-inkSoft mt-3 leading-relaxed">
+              "Cuốn sách như một chiều hè đầy nắng với tiếng cười trẻ thơ, những giận hờn nhỏ bé của hai anh em Thiều – Tường và cả những bài học về sự bao dung rất đỗi tự nhiên."
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-skyMist/50 flex items-center justify-between text-xs text-inkSoft">
+            <span class="font-medium text-ink">Bút danh: Cúc Trắng</span>
+            <span>Nguyễn Nhật Ánh</span>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 border border-skyMist/70 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyDeep text-[11px] font-medium">Bài mẫu biên tập</span>
+              <span class="text-xs text-inkSoft">Đề xuất sách</span>
+            </div>
+            <h2 class="font-serif text-lg font-semibold text-ink">Đọc thử Sherlock Holmes vào những ngày mưa</h2>
+            <p class="text-sm text-inkSoft mt-3 leading-relaxed">
+              "Nếu bạn muốn rèn khả năng quan sát chi tiết và thích cảm giác suy luận từng manh mối nhỏ, tuyển tập những cuộc phiêu lưu của Sherlock Holmes là lựa chọn rất cuốn hút."
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-skyMist/50 flex items-center justify-between text-xs text-inkSoft">
+            <span class="font-medium text-ink">Bút danh: Phố Sương</span>
+            <span>Arthur Conan Doyle</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
+        <div class="lg:col-span-3 glass-card rounded-3xl p-7 sm:p-10 border border-skyMist/70 shadow-soft flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-4">
+              Biểu mẫu trực tuyến chính thức
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Gửi bài viết qua Google Form</h2>
+            <p class="text-sm sm:text-base text-inkSoft mt-3 leading-relaxed">
+              Bạn muốn chia sẻ cảm nhận, bài giới thiệu hoặc đề xuất một cuốn sách hay? Hãy bấm nút bên dưới để mở biểu mẫu Google Form của Thiên Chương (có thể dùng bút danh).
+            </p>
+
+            <div class="mt-6 bg-skyPale/80 rounded-2xl p-4 sm:p-5 border border-skyMist/60 space-y-2.5 text-xs sm:text-sm text-ink">
+              <p class="font-semibold text-skyDeep">Trước khi bấm gửi trên Google Form, bạn lưu ý 2 xác nhận sau:</p>
+              <p class="flex items-start gap-2">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-white text-skyDeep border border-skyMist flex items-center justify-center text-[11px] font-bold mt-0.5">1</span>
+                <span>Nội dung do bạn tự biên soạn, tôn trọng bản quyền và ghi rõ nguồn trích dẫn nếu có.</span>
+              </p>
+              <p class="flex items-start gap-2">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-white text-skyDeep border border-skyMist flex items-center justify-center text-[11px] font-bold mt-0.5">2</span>
+                <span>Đồng ý để Thiên Chương xem xét, biên tập và đăng tải kèm bút danh sau khi có phản hồi xác nhận từ bạn.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-3 flex-wrap">
+            <a
+              href="https://forms.gle/BA3bbVY5cz5RreNq9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-skyDeep text-white font-medium text-sm sm:text-base shadow-soft hover:bg-ink transition transform hover:-translate-y-0.5"
+            >
+              <span>Mở Google Form gửi bài viết</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61598054547767"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs text-skyDeep hover:text-ink underline underline-offset-4 transition"
+            >
+              Gặp lỗi biểu mẫu? Nhắn qua Fanpage
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-skyPale/80 rounded-3xl p-7 border border-skyMist/60 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-4">Quy trình kiểm duyệt an toàn</h3>
+            <ol class="space-y-4 text-sm text-inkSoft">
+              <li class="flex gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-white border border-skyMist text-skyDeep text-xs font-semibold flex items-center justify-center">1</span>
+                <span><strong class="text-ink">Tiếp nhận riêng tư:</strong> Bài gửi qua Google Form được lưu riêng để người thực hiện xem xét, <strong>không tự động đăng công khai</strong>.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-white border border-skyMist text-skyDeep text-xs font-semibold flex items-center justify-center">2</span>
+                <span><strong class="text-ink">Kiểm tra thông tin:</strong> Rà soát độ chính xác của tên sách, tác giả, trích dẫn và tính phù hợp về bản quyền.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-white border border-skyMist text-skyDeep text-xs font-semibold flex items-center justify-center">3</span>
+                <span><strong class="text-ink">Tôn trọng bút danh:</strong> Thông báo khi bài được chọn; chỉ biên tập và đăng tải sau khi người gửi đồng ý.</span>
+              </li>
+            </ol>
+          </div>
+          <p class="mt-6 pt-4 border-t border-skyMist/60 text-xs text-inkSoft italic">
+            Không công khai thông tin cá nhân của người gửi khi chưa có sự đồng ý.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto py-8 bg-skyPale/60 border-t border-skyMist/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-sm text-ink">
+        <strong class="font-serif font-semibold">Thiên Chương</strong> – Bùi Lê Quang Minh (10 Pháp, THPT chuyên Thăng Long)
+      </p>
+      <div class="flex items-center gap-4 text-xs text-inkSoft">
+        <a href="https://www.facebook.com/profile.php?id=61598054547767" target="_blank" rel="noopener noreferrer" class="hover:text-skyDeep transition font-medium">Fanpage</a>
+        <span>•</span>
+        <a href="https://forms.gle/BA3bbVY5cz5RreNq9" target="_blank" rel="noopener noreferrer" class="hover:text-skyDeep transition font-medium">Gửi bài viết</a>
+        <span>•</span>
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
