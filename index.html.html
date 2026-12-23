@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiên Chương — Không gian khám phá sách và chia sẻ tri thức miễn phí</title>
+
+  <!-- Google Fonts hỗ trợ tiếng Việt: Lora (tiêu đề) & Be Vietnam Pro (nội dung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skySoft: '#DCEEFB',
+            skyPale: '#EEF7FD',
+            skyMist: '#B8DCF5',
+            skyDeep: '#4B7FA3',
+            cream: '#FCF9F2',
+            creamDark: '#F4EFE3',
+            ink: '#2E4052',
+            inkSoft: '#5A7085',
+            daisyGold: '#E8C56E',
+            daisyWhite: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(75, 127, 163, 0.14)',
+            card: '0 6px 20px -6px rgba(46, 64, 82, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FCF9F2;
+      color: #2E4052;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(220, 238, 251, 0.65) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(184, 220, 245, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(220, 238, 251, 0.5) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(6deg); }
+    }
+    .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .float-slow-delay { animation: floatSlow 7.5s ease-in-out infinite 1.2s; }
+
+    /* Hiệu ứng chuyển thẻ mượt mà */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel {
+      animation: tabFadeIn 0.28s ease-out forwards;
+    }
+
+    /* Ẩn thanh cuộn ngang trên mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal { animation: fadeInScale 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-skySoft selection:text-ink">
+
+  <!-- =================================================================
+       THANH ĐIỀU HƯỚNG ĐA THẺ CỐ ĐỊNH (STICKY NAVBAR)
+       ================================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-skyMist/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo Thiên Chương -->
+        <button type="button" data-tab-target="home" class="flex items-center gap-2.5 group text-left">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-skySoft flex items-center justify-center border border-skyMist/70 shadow-sm group-hover:scale-105 transition">
+            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" aria-hidden="true">
+              <g fill="#FFFFFF" stroke="#DCEEFB" stroke-width="1">
+                <ellipse cx="32" cy="14" rx="6" ry="12"/>
+                <ellipse cx="32" cy="50" rx="6" ry="12"/>
+                <ellipse cx="14" cy="32" rx="12" ry="6"/>
+                <ellipse cx="50" cy="32" rx="12" ry="6"/>
+                <ellipse cx="19" cy="19" rx="6" ry="11" transform="rotate(-45 19 19)"/>
+                <ellipse cx="45" cy="45" rx="6" ry="11" transform="rotate(-45 45 45)"/>
+                <ellipse cx="45" cy="19" rx="6" ry="11" transform="rotate(45 45 19)"/>
+                <ellipse cx="19" cy="45" rx="6" ry="11" transform="rotate(45 19 45)"/>
+              </g>
+              <circle cx="32" cy="32" r="8" fill="#E8C56E"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink leading-none">Thiên Chương</span>
+            <span class="block text-[10px] sm:text-[11px] text-inkSoft tracking-wide mt-0.5">Không gian văn hóa đọc</span>
+          </div>
+        </button>
+
+        <!-- Menu Desktop (4 thẻ chính) -->
+        <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium" aria-label="Điều hướng chính">
+          <button type="button" data-tab-target="home" class="nav-tab-btn px-4 py-2 rounded-full transition">Trang chủ</button>
+          <button type="button" data-tab-target="explore" class="nav-tab-btn px-4 py-2 rounded-full transition">Khám phá sách</button>
+          <button type="button" data-tab-target="quiz" class="nav-tab-btn px-4 py-2 rounded-full transition">Gợi ý sách</button>
+          <button type="button" data-tab-target="share" class="nav-tab-btn px-4 py-2 rounded-full transition">Góc chia sẻ</button>
+        </nav>
+
+        <!-- Nút mở menu Mobile -->
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu điều hướng" class="md:hidden p-2 rounded-xl bg-skyPale text-ink border border-skyMist/60 hover:bg-skySoft transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-skyMist/50 bg-cream/95 backdrop-blur-md">
+      <div class="px-4 py-3 space-y-1 text-sm font-medium">
+        <button type="button" data-tab-target="home" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl transition">Trang chủ</button>
+        <button type="button" data-tab-target="explore" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl transition">Khám phá sách</button>
+        <button type="button" data-tab-target="quiz" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl transition">Gợi ý sách</button>
+        <button type="button" data-tab-target="share" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl transition">Góc chia sẻ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       NỘI DUNG CHÍNH (MỖI LẦN CHỈ HIỂN THỊ 1 THẺ)
+       ================================================================= -->
+  <main class="flex-1">
+
+    <!-- THẺ 1: TRANG CHỦ -->
+    <section id="tab-home" class="tab-panel relative overflow-hidden py-10 sm:py-14 lg:py-16">
+      <!-- Hoa cúc trắng trang trí -->
+      <div class="pointer-events-none absolute top-8 left-4 sm:left-12 opacity-80 float-slow">
+        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-16 sm:h-16" fill="none" aria-hidden="true">
+          <g fill="#FFFFFF" stroke="#B8DCF5" stroke-width="1">
+            <ellipse cx="32" cy="14" rx="6" ry="12"/><ellipse cx="32" cy="50" rx="6" ry="12"/>
+            <ellipse cx="14" cy="32" rx="12" ry="6"/><ellipse cx="50" cy="32" rx="12" ry="6"/>
+            <ellipse cx="19" cy="19" rx="6" ry="11" transform="rotate(-45 19 19)"/>
+            <ellipse cx="45" cy="45" rx="6" ry="11" transform="rotate(-45 45 45)"/>
+            <ellipse cx="45" cy="19" rx="6" ry="11" transform="rotate(45 45 19)"/>
+            <ellipse cx="19" cy="45" rx="6" ry="11" transform="rotate(45 19 45)"/>
+          </g>
+          <circle cx="32" cy="32" r="8" fill="#E8C56E"/>
+        </svg>
+      </div>
+      <div class="pointer-events-none absolute top-28 right-4 sm:right-14 opacity-70 float-slow-delay">
+        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-16 sm:h-16" fill="none" aria-hidden="true">
+          <g fill="#FFFFFF" stroke="#B8DCF5" stroke-width="1">
+            <ellipse cx="32" cy="14" rx="6" ry="12"/><ellipse cx="32" cy="50" rx="6" ry="12"/>
+            <ellipse cx="14" cy="32" rx="12" ry="6"/><ellipse cx="50" cy="32" rx="12" ry="6"/>
+            <ellipse cx="19" cy="19" rx="6" ry="11" transform="rotate(-45 19 19)"/>
+            <ellipse cx="45" cy="45" rx="6" ry="11" transform="rotate(-45 45 45)"/>
+            <ellipse cx="45" cy="19" rx="6" ry="11" transform="rotate(45 45 19)"/>
+            <ellipse cx="19" cy="45" rx="6" ry="11" transform="rotate(45 19 45)"/>
+          </g>
+          <circle cx="32" cy="32" r="8" fill="#E8C56E"/>
+        </svg>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Hero -->
+        <div class="text-center max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-skyMist text-xs sm:text-sm text-skyDeep font-medium shadow-sm mb-5">
+            <span class="w-2 h-2 rounded-full bg-daisyGold"></span>
+            Dự án cộng đồng vì văn hóa đọc • Hoàn toàn miễn phí
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-ink tracking-tight leading-tight">
+            Thiên Chương
+          </h1>
+          <p class="font-serif italic text-lg sm:text-2xl text-skyDeep mt-3">
+            Không gian khám phá sách và chia sẻ tri thức miễn phí
+          </p>
+          <p class="mt-5 text-sm sm:text-base lg:text-lg text-inkSoft leading-relaxed">
+            Một góc nhỏ dịu dàng dưới bầu trời xanh nhạt, nơi bạn trẻ có thể tìm cuốn sách hợp với tâm trạng, đọc các tác phẩm miễn phí bản quyền hợp pháp và cùng nhau lan tỏa niềm vui đọc mỗi ngày.
+          </p>
+
+          <!-- Các nút CTA dẫn thẳng sang thẻ khác -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <button type="button" data-tab-target="explore" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-skyDeep text-white font-medium text-sm sm:text-base shadow-soft hover:bg-ink transition transform hover:-translate-y-0.5">
+              <span>Khám phá kho sách</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </button>
+            <button type="button" data-tab-target="quiz" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-ink border border-skyMist font-medium text-sm sm:text-base shadow-sm hover:bg-skyPale transition transform hover:-translate-y-0.5">
+              <span>Gợi ý sách cho hôm nay</span>
+              <svg class="w-4 h-4 text-skyDeep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button type="button" data-tab-target="share" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-skySoft/75 text-ink border border-skyMist/80 font-medium text-sm sm:text-base hover:bg-skySoft transition transform hover:-translate-y-0.5">
+              <span>Ghé Góc chia sẻ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 nguyên tắc của dự án -->
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white/85 rounded-3xl p-6 border border-skyMist/60 shadow-card">
+            <div class="w-9 h-9 rounded-full bg-skySoft text-skyDeep flex items-center justify-center mb-3 font-serif font-semibold">01</div>
+            <h2 class="font-serif text-lg font-semibold text-ink">Hoàn toàn miễn phí</h2>
+            <p class="text-sm text-inkSoft mt-2 leading-relaxed">
+              Thiên Chương không thu phí người đọc, hoạt động phi lợi nhuận bằng các nền tảng và công cụ miễn phí vì cộng đồng.
+            </p>
+          </div>
+          <div class="bg-white/85 rounded-3xl p-6 border border-skyMist/60 shadow-card">
+            <div class="w-9 h-9 rounded-full bg-skySoft text-skyDeep flex items-center justify-center mb-3 font-serif font-semibold">02</div>
+            <h2 class="font-serif text-lg font-semibold text-ink">Tôn trọng bản quyền</h2>
+            <p class="text-sm text-inkSoft mt-2 leading-relaxed">
+              Chỉ gắn đường dẫn đọc toàn văn với tác phẩm thuộc phạm vi công cộng (Public Domain); sách hiện đại chỉ tóm tắt giới thiệu.
+            </p>
+          </div>
+          <div class="bg-white/85 rounded-3xl p-6 border border-skyMist/60 shadow-card">
+            <div class="w-9 h-9 rounded-full bg-skySoft text-skyDeep flex items-center justify-center mb-3 font-serif font-semibold">03</div>
+            <h2 class="font-serif text-lg font-semibold text-ink">Tôn trọng quyền riêng tư</h2>
+            <p class="text-sm text-inkSoft mt-2 leading-relaxed">
+              Khuyến khích sử dụng bút danh khi chia sẻ, không yêu cầu thông tin cá nhân không cần thiết và không tự ý công khai bài gửi.
+            </p>
+          </div>
+        </div>
+
+        <!-- Thẻ kết nối Fanpage -->
+        <div class="mt-10 bg-white/90 rounded-3xl p-6 sm:p-8 border border-skyMist/70 shadow-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-skySoft text-skyDeep text-xs font-medium mb-2.5">
+              Kết nối hai chiều
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Fanpage Thiên Chương</h2>
+            <p class="text-sm sm:text-base text-inkSoft mt-2 leading-relaxed">
+              Nơi mở rộng câu chuyện từ trang sách sang <strong>văn học, âm nhạc, văn hóa, nghệ thuật</strong> cùng những chủ đề thảo luận nhẹ nhàng dành cho bạn đọc trẻ.
+            </p>
+          </div>
+          <button id="fanpageBtn" type="button" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-skyDeep text-white font-medium text-sm hover:bg-ink transition shadow-soft">
+            <span>Ghé thăm Fanpage (mẫu)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THẺ 2: KHÁM PHÁ SÁCH -->
+    <section id="tab-explore" class="tab-panel hidden py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-skyDeep">Thư viện giới thiệu & Public Domain</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">Khám phá sách</h1>
+          <p class="text-sm sm:text-base text-inkSoft mt-2.5">
+            Gồm <strong>8 tác phẩm miễn phí bản quyền</strong> có liên kết đọc toàn văn hợp pháp (Wikisource / Project Gutenberg) và <strong>4 sách hiện đại</strong> chỉ tóm tắt giới thiệu.
+          </p>
+        </div>
+
+        <!-- Bộ lọc & Tìm kiếm -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 bg-white/80 p-4 rounded-3xl border border-skyMist/60 shadow-sm">
+          <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+            <!-- JS render nút lọc -->
+          </div>
+          <div class="relative w-full lg:w-72 shrink-0">
+            <svg class="w-4 h-4 text-inkSoft absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Tìm tên sách hoặc tác giả..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-cream border border-skyMist text-sm text-ink placeholder:text-inkSoft/70 focus:outline-none focus:ring-2 focus:ring-skyDeep/30 focus:border-skyDeep transition"
+            />
+          </div>
+        </div>
+
+        <!-- Lưới thẻ sách -->
+        <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- JS render -->
+        </div>
+
+        <!-- Trạng thái không tìm thấy -->
+        <div id="emptyBooksState" class="hidden text-center py-12 bg-white/80 rounded-3xl border border-dashed border-skyMist mt-4">
+          <p class="font-serif text-lg text-ink">Chưa tìm thấy cuốn sách phù hợp</p>
+          <p class="text-sm text-inkSoft mt-1">Bạn thử đổi từ khóa hoặc chọn lại bộ lọc "Tất cả" nhé.</p>
+          <button id="resetSearchBtn" type="button" class="mt-4 px-5 py-2 rounded-full bg-skySoft text-ink text-sm font-medium hover:bg-skyMist transition">
+            Xem tất cả 12 đầu sách
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THẺ 3: GỢI Ý SÁCH -->
+    <section id="tab-quiz" class="tab-panel hidden py-10 sm:py-14">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-skyDeep">Dành riêng cho hôm nay</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">Bảng hỏi gợi ý sách</h1>
+          <p class="text-sm sm:text-base text-inkSoft mt-2.5">
+            Trả lời 4 câu hỏi nhỏ về tâm trạng và sở thích đọc hiện tại để Thiên Chương gợi ý 3 đầu sách phù hợp nhất từ kho sách.
+          </p>
+        </div>
+
+        <div class="bg-white/90 rounded-3xl border border-skyMist/70 shadow-soft p-6 sm:p-10">
+          <form id="quizForm" class="space-y-8">
+            <!-- Câu 1 -->
+            <div>
+              <p class="font-serif text-base sm:text-lg font-medium text-ink mb-3">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-skySoft text-skyDeep text-xs font-sans font-bold mr-2">1</span>
+                Tâm trạng đọc hiện tại của bạn như thế nào?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="mood" value="nhe-nhang" class="peer sr-only" checked />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm">
+                    <span class="font-medium text-ink block">Dịu dàng, muốn lắng lại</span>
+                    <span class="text-xs text-inkSoft">Tìm kiếm sự đồng cảm và ấm áp</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="mood" value="hoai-niem" class="peer sr-only" />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm">
+                    <span class="font-medium text-ink block">Hoài niệm, sâu lắng</span>
+                    <span class="text-xs text-inkSoft">Thích chuyện xưa, ký ức tuổi trẻ</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="mood" value="to-mo" class="peer sr-only" />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm">
+                    <span class="font-medium text-ink block">Tò mò, thích khám phá</span>
+                    <span class="text-xs text-inkSoft">Mê trinh thám, kỳ ảo hoặc góc nhìn mới</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="mood" value="truyen-cam-hung" class="peer sr-only" />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm">
+                    <span class="font-medium text-ink block">Cần thêm động lực</span>
+                    <span class="text-xs text-inkSoft">Muốn tiếp năng lượng cho hành trình riêng</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Câu 2 -->
+            <div>
+              <p class="font-serif text-base sm:text-lg font-medium text-ink mb-3">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-skySoft text-skyDeep text-xs font-sans font-bold mr-2">2</span>
+                Bạn ưu tiên nhóm sách nào hơn?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="genre" value="Văn học Việt Nam" class="peer sr-only" checked />
+                  <div class="p-3 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center font-medium text-ink">
+                    Văn học Việt Nam
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="genre" value="Văn học nước ngoài" class="peer sr-only" />
+                  <div class="p-3 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center font-medium text-ink">
+                    Văn học nước ngoài
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="genre" value="Tư duy & Đời sống" class="peer sr-only" />
+                  <div class="p-3 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center font-medium text-ink">
+                    Tư duy & Đời sống
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="genre" value="any" class="peer sr-only" />
+                  <div class="p-3 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center font-medium text-ink">
+                    Thể loại nào cũng được
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Câu 3 -->
+            <div>
+              <p class="font-serif text-base sm:text-lg font-medium text-ink mb-3">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-skySoft text-skyDeep text-xs font-sans font-bold mr-2">3</span>
+                Bạn có muốn ưu tiên sách có thể đọc toàn văn miễn phí ngay không?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="pdPref" value="yes" class="peer sr-only" checked />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm font-medium text-ink">
+                    Có, ưu tiên sách Miễn phí bản quyền (Public Domain)
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="pdPref" value="any" class="peer sr-only" />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm font-medium text-ink">
+                    Không bắt buộc, cả sách hiện đại đều ổn
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Câu 4 -->
+            <div>
+              <p class="font-serif text-base sm:text-lg font-medium text-ink mb-3">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-skySoft text-skyDeep text-xs font-sans font-bold mr-2">4</span>
+                Độ dài / nhịp độ bạn muốn lúc này?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="pace" value="ngan" class="peer sr-only" checked />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center">
+                    <span class="font-medium text-ink block">Ngắn gọn, dễ đọc</span>
+                    <span class="text-xs text-inkSoft">Vừa vặn cho một buổi chiều</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="pace" value="vua" class="peer sr-only" />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center">
+                    <span class="font-medium text-ink block">Vừa phải, cuốn hút</span>
+                    <span class="text-xs text-inkSoft">Đọc thong thả trong vài ngày</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="pace" value="sau" class="peer sr-only" />
+                  <div class="p-3.5 rounded-2xl border border-skyMist/80 bg-cream/60 peer-checked:bg-skySoft peer-checked:border-skyDeep transition text-sm text-center">
+                    <span class="font-medium text-ink block">Dày dặn, sâu sắc</span>
+                    <span class="text-xs text-inkSoft">Dành thời gian nghiền ngẫm</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-skyDeep text-white font-medium text-sm sm:text-base shadow-soft hover:bg-ink transition">
+                Xem 3 gợi ý sách
+              </button>
+              <button id="resetQuizBtn" type="button" class="hidden w-full sm:w-auto px-6 py-3.5 rounded-full bg-cream border border-skyMist text-ink font-medium text-sm hover:bg-skyPale transition">
+                Làm lại bảng hỏi
+              </button>
+            </div>
+          </form>
+
+          <!-- Kết quả gợi ý -->
+          <div id="quizResults" class="hidden mt-10 pt-8 border-t border-skyMist/60">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Những cuốn sách hợp với bạn</h2>
+                <p class="text-sm text-inkSoft">Dựa trên lựa chọn vừa rồi, Thiên Chương gợi ý:</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-skySoft text-skyDeep text-xs font-medium">Top 3 gợi ý</span>
+            </div>
+            <div id="quizResultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- JS render -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THẺ 4: GÓC CHIA SẺ (GOOGLE FORM) -->
+    <section id="tab-share" class="tab-panel hidden py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-skyDeep">Đồng sáng tạo cộng đồng</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">Góc chia sẻ</h1>
+          <p class="text-sm sm:text-base text-inkSoft mt-2.5">
+            Đọc những cảm nhận mẫu do dự án biên tập và gửi bài đóng góp của bạn qua biểu mẫu Google Form chính thức.
+          </p>
+        </div>
+
+        <!-- 3 bài mẫu biên tập -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <article class="bg-white/90 rounded-3xl p-6 border border-skyMist/60 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyDeep text-[11px] font-medium">Bài mẫu biên tập</span>
+                <span class="text-xs text-inkSoft">Cảm nhận sách</span>
+              </div>
+              <h2 class="font-serif text-lg font-semibold text-ink">Lão Hạc — Nỗi đau thầm lặng và lòng tự trọng sáng trong</h2>
+              <p class="text-sm text-inkSoft mt-3 leading-relaxed">
+                "Đọc lại Lão Hạc ở tuổi học sinh cấp ba, mình thấm thía hơn sự giằng xé của người cha nghèo giữ trọn mảnh vườn cho con. Ngòi bút của Nam Cao mộc mạc mà lay động lạ thường."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-skyMist/50 flex items-center justify-between text-xs text-inkSoft">
+              <span class="font-medium text-ink">Bút danh: Mây Nhỏ</span>
+              <span>Nam Cao</span>
+            </div>
+          </article>
+
+          <article class="bg-white/90 rounded-3xl p-6 border border-skyMist/60 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyDeep text-[11px] font-medium">Bài mẫu biên tập</span>
+                <span class="text-xs text-inkSoft">Giới thiệu sách</span>
+              </div>
+              <h2 class="font-serif text-lg font-semibold text-ink">Tôi Thấy Hoa Vàng Trên Cỏ Xanh — Một miền ký ức dịu êm</h2>
+              <p class="text-sm text-inkSoft mt-3 leading-relaxed">
+                "Cuốn sách như một chiều hè đầy nắng với tiếng cười trẻ thơ, những giận hờn nhỏ bé của hai anh em Thiều – Tường và cả những bài học về sự bao dung rất đỗi tự nhiên."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-skyMist/50 flex items-center justify-between text-xs text-inkSoft">
+              <span class="font-medium text-ink">Bút danh: Cúc Trắng</span>
+              <span>Nguyễn Nhật Ánh</span>
+            </div>
+          </article>
+
+          <article class="bg-white/90 rounded-3xl p-6 border border-skyMist/60 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyDeep text-[11px] font-medium">Bài mẫu biên tập</span>
+                <span class="text-xs text-inkSoft">Đề xuất sách</span>
+              </div>
+              <h2 class="font-serif text-lg font-semibold text-ink">Đọc thử Sherlock Holmes vào những ngày mưa</h2>
+              <p class="text-sm text-inkSoft mt-3 leading-relaxed">
+                "Nếu bạn muốn rèn khả năng quan sát chi tiết và thích cảm giác suy luận từng manh mối nhỏ, tuyển tập những cuộc phiêu lưu của Sherlock Holmes là lựa chọn rất cuốn hút."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-skyMist/50 flex items-center justify-between text-xs text-inkSoft">
+              <span class="font-medium text-ink">Bút danh: Phố Sương</span>
+              <span>Arthur Conan Doyle</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Khu vực Gửi bài viết qua Google Form + Quy trình kiểm duyệt -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
+          <!-- Thẻ CTA mở Google Form -->
+          <div class="lg:col-span-3 bg-white rounded-3xl p-7 sm:p-10 border border-skyMist/70 shadow-soft flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-4">
+                Biểu mẫu trực tuyến chính thức
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Gửi bài viết qua Google Form</h2>
+              <p class="text-sm sm:text-base text-inkSoft mt-3 leading-relaxed">
+                Bạn muốn chia sẻ cảm nhận, bài giới thiệu hoặc đề xuất một cuốn sách hay? Hãy bấm nút bên dưới để mở biểu mẫu Google Form của Thiên Chương (có thể dùng bút danh).
+              </p>
+
+              <!-- Nhắc nhở 2 xác nhận quyền riêng tư & bản quyền -->
+              <div class="mt-6 bg-skyPale/80 rounded-2xl p-4 sm:p-5 border border-skyMist/60 space-y-2.5 text-xs sm:text-sm text-ink">
+                <p class="font-semibold text-skyDeep">Trước khi bấm gửi trên Google Form, bạn lưu ý 2 xác nhận sau:</p>
+                <p class="flex items-start gap-2">
+                  <span class="shrink-0 w-5 h-5 rounded-full bg-white text-skyDeep border border-skyMist flex items-center justify-center text-[11px] font-bold mt-0.5">1</span>
+                  <span>Nội dung do bạn tự biên soạn, tôn trọng bản quyền và ghi rõ nguồn trích dẫn nếu có.</span>
+                </p>
+                <p class="flex items-start gap-2">
+                  <span class="shrink-0 w-5 h-5 rounded-full bg-white text-skyDeep border border-skyMist flex items-center justify-center text-[11px] font-bold mt-0.5">2</span>
+                  <span>Đồng ý để Thiên Chương xem xét, biên tập và đăng tải kèm bút danh sau khi có phản hồi xác nhận từ bạn.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
+              <!-- THAY ĐƯỜNG LINK GOOGLE FORM THẬT TẠI ĐÂY -->
+              <a
+                href="https://forms.gle/YOUR_GOOGLE_FORM_LINK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-skyDeep text-white font-medium text-sm sm:text-base shadow-soft hover:bg-ink transition transform hover:-translate-y-0.5"
+              >
+                <span>Mở Google Form gửi bài viết</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+              <span class="text-[11px] text-inkSoft">(Thay link mẫu trong mã nguồn khi triển khai)</span>
+            </div>
+          </div>
+
+          <!-- Quy trình kiểm duyệt an toàn -->
+          <div class="lg:col-span-2 bg-skyPale/80 rounded-3xl p-7 border border-skyMist/60 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-ink mb-4">Quy trình kiểm duyệt an toàn</h3>
+              <ol class="space-y-4 text-sm text-inkSoft">
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-white border border-skyMist text-skyDeep text-xs font-semibold flex items-center justify-center">1</span>
+                  <span><strong class="text-ink">Tiếp nhận riêng tư:</strong> Bài gửi qua Google Form được lưu riêng để người thực hiện xem xét, <strong>không tự động đăng công khai</strong>.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-white border border-skyMist text-skyDeep text-xs font-semibold flex items-center justify-center">2</span>
+                  <span><strong class="text-ink">Kiểm tra thông tin:</strong> Rà soát độ chính xác của tên sách, tác giả, trích dẫn và tính phù hợp về bản quyền.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-white border border-skyMist text-skyDeep text-xs font-semibold flex items-center justify-center">3</span>
+                  <span><strong class="text-ink">Tôn trọng bút danh:</strong> Thông báo khi bài được chọn; chỉ biên tập và đăng tải sau khi người gửi đồng ý.</span>
+                </li>
+              </ol>
+            </div>
+            <p class="mt-6 pt-4 border-t border-skyMist/60 text-xs text-inkSoft italic">
+              Không công khai thông tin cá nhân của người gửi khi chưa có sự đồng ý.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       CHÂN TRANG GỌN GÀNG
+       ================================================================= -->
+  <footer class="mt-auto py-8 bg-skyPale/60 border-t border-skyMist/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-sm text-ink">
+        <strong class="font-serif font-semibold">Thiên Chương</strong> – Bùi Lê Quang Minh (10 Pháp, THPT chuyên Thăng Long)
+      </p>
+      <p class="text-xs text-inkSoft">© 2026 Dự án cộng đồng vì văn hóa đọc • Miễn phí & phi lợi nhuận</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODAL CHI TIẾT SÁCH
+       ================================================================= -->
+  <div id="bookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="animate-modal bg-cream w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-skyMist shadow-2xl p-6 sm:p-8 relative">
+      <button id="closeModalBtn" type="button" aria-label="Đóng cửa sổ chi tiết sách" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-skyPale text-ink hover:bg-skySoft flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo thay thế alert() -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-ink text-white text-sm px-5 py-3.5 rounded-2xl shadow-xl">
+    <p id="toastMessage"></p>
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT: ĐA THẺ SPA, KHO 12 SÁCH & BẢNG HỎI GỢI Ý
+       ================================================================= -->
+  <script>
+    // =================================================================
+    // 1. DỮ LIỆU 12 ĐẦU SÁCH (8 PUBLIC DOMAIN + 4 SÁCH GIỚI THIỆU)
+    // =================================================================
+    const BOOKS = [
+      // --- 8 SÁCH PUBLIC DOMAIN (MIỄN PHÍ BẢN QUYỀN) ---
+      {
+        id: 'so-do',
+        title: 'Số Đỏ',
+        author: 'Vũ Trọng Phụng',
+        category: 'Văn học Việt Nam',
+        isPublicDomain: true,
+        readUrl: 'https://vi.wikisource.org/wiki/S%E1%BB%91_%C4%91%E1%BB%8F',
+        sourceLabel: 'Wikisource Tiếng Việt',
+        year: '1936',
+        coverTone: 'from-amber-100 to-creamDark',
+        summary: 'Tiểu thuyết trào phúng xuất sắc khắc họa xã hội thành thị đầu thế kỷ XX qua nhân vật Xuân Tóc Đỏ với nhiều tình huống châm biếm sắc sảo.',
+        detailSummary: 'Bằng ngòi bút hiện thực và giọng điệu giễu nhại độc đáo, Vũ Trọng Phụng phơi bày những nghịch lý của phong trào "Âu hóa" nửa mùa. Đằng sau tiếng cười là sự suy ngẫm sâu sắc về giá trị thật – giả trong đời sống.',
+        value: 'Rèn tư duy phản biện, cảm thụ nghệ thuật trào phúng và hiểu thêm về văn học Việt Nam hiện đại.',
+        tags: { mood: ['to-mo'], pace: 'vua' }
+      },
+      {
+        id: 'tat-den',
+        title: 'Tắt Đèn',
+        author: 'Ngô Tất Tố',
+        category: 'Văn học Việt Nam',
+        isPublicDomain: true,
+        readUrl: 'https://vi.wikisource.org/wiki/T%E1%BA%AFt_%C4%91%C3%A8n',
+        sourceLabel: 'Wikisource Tiếng Việt',
+        year: '1939',
+        coverTone: 'from-slate-200 to-skySoft',
+        summary: 'Bức tranh chân thực về thân phận người nông dân dưới ách sưu thuế xưa thông qua nhân vật chị Dậu giàu lòng yêu thương và phản kháng.',
+        detailSummary: 'Tắt Đèn tái hiện sinh động những ngày sưu thuế khắc nghiệt ở làng quê Bắc Bộ trước Cách mạng tháng Tám. Hình ảnh chị Dậu kiên cường bảo vệ chồng con là một trong những hình tượng đẹp nhất của văn học hiện thực phê phán.',
+        value: 'Nuôi dưỡng lòng trắc ẩn, sự đồng cảm với con người và trân trọng giá trị lịch sử – nhân văn.',
+        tags: { mood: ['hoai-niem', 'nhe-nhang'], pace: 'vua' }
+      },
+      {
+        id: 'chi-pheo',
+        title: 'Chí Phèo',
+        author: 'Nam Cao',
+        category: 'Văn học Việt Nam',
+        isPublicDomain: true,
+        readUrl: 'https://vi.wikisource.org/wiki/Ch%C3%AD_Ph%C3%A8o',
+        sourceLabel: 'Wikisource Tiếng Việt',
+        year: '1941',
+        coverTone: 'from-skySoft to-creamDark',
+        summary: 'Bi kịch bị cự tuyệt quyền làm người của Chí Phèo tại làng Vũ Đại và tia sáng nhân tính bừng lên từ bát cháo hành của Thị Nở.',
+        detailSummary: 'Với nghệ thuật miêu tả tâm lý bậc thầy, Nam Cao đặt ra câu hỏi lớn về bản chất con người và sức mạnh của lòng thương yêu. Truyện ngắn tuy không dài nhưng để lại dư âm sâu sắc cho nhiều thế hệ học sinh.',
+        value: 'Giúp người đọc nhìn nhận con người đa chiều hơn và tin vào sức mạnh chữa lành của sự tử tế.',
+        tags: { mood: ['hoai-niem'], pace: 'ngan' }
+      },
+      {
+        id: 'lao-hac',
+        title: 'Lão Hạc',
+        author: 'Nam Cao',
+        category: 'Văn học Việt Nam',
+        isPublicDomain: true,
+        readUrl: 'https://vi.wikisource.org/wiki/L%C3%A3o_H%E1%BA%A1c',
+        sourceLabel: 'Wikisource Tiếng Việt',
+        year: '1943',
+        coverTone: 'from-emerald-100 to-skyPale',
+        summary: 'Câu chuyện cảm động về người cha nghèo giữ trọn mảnh vườn cho con và chọn giữ phẩm giá trong sạch giữa hoàn cảnh cùng cực.',
+        detailSummary: 'Qua lời kể của ông giáo, Lão Hạc hiện lên mộc mạc, hiền hậu và giàu lòng tự trọng. Cuộc trò chuyện về cậu Vàng và sự hy sinh thầm lặng của lão là điểm sáng nhân đạo đầy ám ảnh.',
+        value: 'Bồi đắp tình cảm gia đình, lòng tự trọng và cách nhìn trân trọng đối với những người lao động bình dị.',
+        tags: { mood: ['hoai-niem', 'nhe-nhang'], pace: 'ngan' }
+      },
+      {
+        id: 'bi-vo',
+        title: 'Bỉ Vỏ',
+        author: 'Nguyên Hồng',
+        category: 'Văn học Việt Nam',
+        isPublicDomain: true,
+        readUrl: 'https://vi.wikisource.org/wiki/B%E1%BB%89_v%E1%BB%8F',
+        sourceLabel: 'Wikisource Tiếng Việt',
+        year: '1938',
+        coverTone: 'from-skyPale to-amber-100',
+        summary: 'Tiểu thuyết đầu tay đầy xúc cảm của Nguyên Hồng kể về cuộc đời chìm nổi của Tám Bính – một cô gái hiền lành bị dòng đời xô đẩy.',
+        detailSummary: 'Với văn phong tha thiết và đậm chất nhân văn, Nguyên Hồng đi sâu vào thế giới của những kiếp người dưới đáy xã hội cảng Hải Phòng xưa, luôn hướng ngòi bút về phần thiện lương sâu thẳm bên trong họ.',
+        value: 'Khơi gợi sự cảm thông sâu sắc với những số phận kém may mắn trong xã hội.',
+        tags: { mood: ['hoai-niem'], pace: 'sau' }
+      },
+      {
+        id: 'pride-and-prejudice',
+        title: 'Kiêu Hãnh và Định Kiến',
+        author: 'Jane Austen',
+        category: 'Văn học nước ngoài',
+        isPublicDomain: true,
+        readUrl: 'https://www.gutenberg.org/ebooks/1342',
+        sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+        year: '1813',
+        coverTone: 'from-skySoft to-skyMist',
+        summary: 'Tác phẩm kinh điển dí dỏm xoay quanh Elizabeth Bennet và ngài Darcy, nơi tình yêu vượt qua những định kiến ban đầu của xã hội Anh thế kỷ XIX.',
+        detailSummary: 'Pride and Prejudice nổi tiếng với lối đối thoại thông minh, tinh tế và khắc họa nhân vật sống động. Qua hành trình nhận ra sai lầm của chính mình, hai nhân vật chính dần trưởng thành và thấu hiểu nhau hơn.',
+        value: 'Nhắc nhở chúng ta không vội phán xét qua vẻ bề ngoài và học cách lắng nghe trước khi kết luận.',
+        tags: { mood: ['nhe-nhang', 'hoai-niem'], pace: 'sau' }
+      },
+      {
+        id: 'alice-wonderland',
+        title: 'Alice ở Xứ Sở Thần Tiên',
+        author: 'Lewis Carroll',
+        category: 'Văn học nước ngoài',
+        isPublicDomain: true,
+        readUrl: 'https://www.gutenberg.org/ebooks/11',
+        sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+        year: '1865',
+        coverTone: 'from-skyPale to-emerald-100',
+        summary: 'Cuộc phiêu lưu kỳ ảo của cô bé Alice sau khi đuổi theo chú Thỏ Trắng rơi xuống một thế giới đầy những nhân vật kỳ lạ và câu đố thú vị.',
+        detailSummary: 'Không chỉ là truyện cổ tích cho trẻ em, Alice’s Adventures in Wonderland còn đầy ắp sự hài hước logic, trò chơi ngôn từ và trí tưởng tượng bay bổng. Rất phù hợp cho một buổi đọc thư giãn hoặc luyện đọc tiếng Anh.',
+        value: 'Kích thích trí tưởng tượng, sự tò mò và niềm vui khám phá những góc nhìn không lối mòn.',
+        tags: { mood: ['to-mo', 'nhe-nhang'], pace: 'ngan' }
+      },
+      {
+        id: 'sherlock-holmes',
+        title: 'Sherlock Holmes: Những cuộc phiêu lưu',
+        author: 'Arthur Conan Doyle',
+        category: 'Văn học nước ngoài',
+        isPublicDomain: true,
+        readUrl: 'https://www.gutenberg.org/ebooks/1661',
+        sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+        year: '1892',
+        coverTone: 'from-slate-200 to-skyMist',
+        summary: 'Tuyển tập truyện trinh thám kinh điển theo chân thám tử tài ba Sherlock Holmes và bác sĩ Watson phá giải những vụ án bí ẩn tại London.',
+        detailSummary: 'Từ những dấu vết rất nhỏ như vệt bùn, chiếc đồng hồ hay nét chữ, Holmes suy luận sắc bén để tìm ra sự thật. Nhịp truyện gọn gàng, lôi cuốn khiến đây là bộ sách tuyệt vời để bắt đầu yêu thích thể loại trinh thám.',
+        value: 'Rèn luyện khả năng quan sát tỉ mỉ, tư duy logic và thói quen đặt câu hỏi.',
+        tags: { mood: ['to-mo'], pace: 'vua' }
+      },
+
+      // --- 4 SÁCH HIỆN ĐẠI (CHỈ TÓM TẮT GIỚI THIỆU, KHÔNG CÓ LINK TOÀN VĂN) ---
+      {
+        id: 'nha-gia-kim',
+        title: 'Nhà Giả Kim',
+        author: 'Paulo Coelho',
+        category: 'Văn học nước ngoài',
+        isPublicDomain: false,
+        year: '1988',
+        coverTone: 'from-amber-100 to-skySoft',
+        summary: 'Hành trình đi tìm kho báu của chàng chăn cừu Santiago từ Tây Ban Nha đến Ai Cập, học cách lắng nghe ước mơ và dấu hiệu của cuộc đời.',
+        detailSummary: 'Viết như một truyện ngụ ngôn hiện đại, Nhà Giả Kim kể về việc dám bước ra khỏi vùng an toàn. Trên đường đi, Santiago nhận ra giá trị thật sự không chỉ nằm ở đích đến mà ở chính sự trưởng thành của bản thân.',
+        value: 'Khơi dậy động lực theo đuổi ước mơ, sự kiên nhẫn và niềm tin vào hành trình riêng.',
+        tags: { mood: ['truyen-cam-hung', 'to-mo'], pace: 'vua' }
+      },
+      {
+        id: 'rung-na-uy',
+        title: 'Rừng Na Uy',
+        author: 'Haruki Murakami',
+        category: 'Văn học nước ngoài',
+        isPublicDomain: false,
+        year: '1987',
+        coverTone: 'from-slate-200 to-skyPale',
+        summary: 'Bản tình ca man mác về ký ức tuổi trẻ, sự cô đơn và hành trình đối diện với mất mát của Toru Watanabe giữa Tokyo cuối thập niên 1960.',
+        detailSummary: 'Lấy cảm hứng từ một ca khúc của The Beatles, cuốn sách đan xen âm nhạc, văn học và những khoảng lặng nội tâm, tạo nên không gian văn chương trầm lắng đặc trưng của Murakami.',
+        value: 'Mang lại trải nghiệm đọc sâu lắng, gợi suy tư về ký ức và sự đồng cảm.',
+        tags: { mood: ['hoai-niem'], pace: 'sau' }
+      },
+      {
+        id: 'hoa-vang-co-xanh',
+        title: 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh',
+        author: 'Nguyễn Nhật Ánh',
+        category: 'Văn học Việt Nam',
+        isPublicDomain: false,
+        year: '2010',
+        coverTone: 'from-emerald-100 to-amber-100',
+        summary: 'Những trang nhật ký tuổi thơ trong trẻo, hồn nhiên của hai anh em Thiều và Tường tại một làng quê nghèo ven biển miền Trung.',
+        detailSummary: 'Từ chuyện giận hờn nhỏ bé, trò chơi dân gian đến tình cảm gia đình ấm áp, cuốn sách nhẹ nhàng đưa người đọc trở về những ngày thơ bé đầy nắng gió và bao dung.',
+        value: 'Nuôi dưỡng tình anh em, tình làng nghĩa xóm và vẻ đẹp bình dị của tuổi thơ Việt Nam.',
+        tags: { mood: ['nhe-nhang', 'hoai-niem'], pace: 'vua' }
+      },
+      {
+        id: 'ca-phe-cung-tony',
+        title: 'Cà Phê Cùng Tony',
+        author: 'Tony Buổi Sáng',
+        category: 'Tư duy & Đời sống',
+        isPublicDomain: false,
+        year: '2014',
+        coverTone: 'from-creamDark to-skySoft',
+        summary: 'Tập hợp những câu chuyện ngắn hài hước, thẳng thắn về kỹ năng sống, tinh thần tự học và thái độ cầu tiến dành cho người trẻ Việt Nam.',
+        detailSummary: 'Bằng giọng văn dí dỏm và gần gũi, cuốn sách chia sẻ nhiều bài học thực tế về cách ứng xử, làm việc nhóm, ngoại ngữ và chuẩn bị hành trang bước vào đời.',
+        value: 'Tiếp thêm năng lượng tích cực, tinh thần tự lập và ý thức rèn luyện bản thân mỗi ngày.',
+        tags: { mood: ['truyen-cam-hung'], pace: 'ngan' }
+      }
+    ];
+
+    const CATEGORIES = [
+      'Tất cả',
+      'Miễn phí bản quyền',
+      'Văn học Việt Nam',
+      'Văn học nước ngoài',
+      'Tư duy & Đời sống'
+    ];
+
+    let currentTab = 'home';
+    let activeCategory = 'Tất cả';
+    let searchQuery = '';
+
+    // =================================================================
+    // 2. ĐIỀU HƯỚNG ĐA THẺ (MULTI-TAB SPA)
+    // =================================================================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Cập nhật trạng thái nút active trên desktop
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tabTarget === tabId;
+        btn.className = `nav-tab-btn px-4 py-2 rounded-full transition ${
+          isActive
+            ? 'bg-skyDeep text-white shadow-sm'
+            : 'text-inkSoft hover:bg-skySoft/70 hover:text-ink'
+        }`;
+      });
+
+      // Cập nhật trạng thái nút active trên mobile
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tabTarget === tabId;
+        btn.className = `mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl transition ${
+          isActive
+            ? 'bg-skySoft text-ink font-semibold'
+            : 'text-inkSoft hover:bg-skySoft/50 hover:text-ink'
+        }`;
+      });
+
+      // Đóng menu mobile nếu đang mở & cuộn mượt lên đầu trang
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab-target]').forEach(el => {
+      el.addEventListener('click', () => switchTab(el.dataset.tabTarget));
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Toast thông báo
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    document.getElementById('fanpageBtn').addEventListener('click', () => {
+      showToast('Đây là liên kết mẫu đến Fanpage Thiên Chương (bạn có thể gắn link Facebook thật tại đây).');
+    });
+
+    // =================================================================
+    // 3. KHÁM PHÁ SÁCH (BỘ LỌC, TÌM KIẾM & MODAL)
+    // =================================================================
+    const categoryFiltersEl = document.getElementById('categoryFilters');
+    const booksGridEl = document.getElementById('booksGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const emptyBooksStateEl = document.getElementById('emptyBooksState');
+    const resetSearchBtnEl = document.getElementById('resetSearchBtn');
+
+    function renderCategoryButtons() {
+      categoryFiltersEl.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${
+              isActive
+                ? 'bg-skyDeep text-white border-skyDeep shadow-sm'
+                : 'bg-cream text-inkSoft border-skyMist hover:bg-skySoft/70 hover:text-ink'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      categoryFiltersEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryButtons();
+          renderBooks();
+        });
+      });
+    }
+
+    function renderBooks() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = BOOKS.filter(book => {
+        const matchCat =
+          activeCategory === 'Tất cả' ||
+          (activeCategory === 'Miễn phí bản quyền' && book.isPublicDomain) ||
+          book.category === activeCategory;
+        const matchQ =
+          !q ||
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          book.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        booksGridEl.innerHTML = '';
+        emptyBooksStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyBooksStateEl.classList.add('hidden');
+      booksGridEl.innerHTML = filtered.map(book => `
+        <article
+          class="book-card group bg-white/95 rounded-3xl border border-skyMist/60 shadow-card hover:shadow-soft transition transform hover:-translate-y-1 overflow-hidden flex flex-col cursor-pointer"
+          data-book-id="${book.id}"
+          tabindex="0"
+          role="button"
+          aria-label="Xem chi tiết sách ${book.title}"
+        >
+          <div class="h-36 bg-gradient-to-br ${book.coverTone} p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-full bg-white/85 text-ink text-[11px] font-medium backdrop-blur-sm">
+                ${book.category}
+              </span>
+              ${book.isPublicDomain
+                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100/95 text-emerald-800 border border-emerald-200 text-[10px] font-semibold">Miễn phí bản quyền</span>`
+                : `<span class="px-2.5 py-1 rounded-full bg-white/70 text-inkSoft text-[10px] font-medium">Chỉ giới thiệu</span>`
+              }
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-semibold text-ink leading-snug line-clamp-2">${book.title}</h2>
+              <p class="text-xs text-inkSoft font-medium mt-0.5">${book.author}</p>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-inkSoft leading-relaxed">${book.summary}</p>
+            <div class="mt-4 pt-3 border-t border-skyMist/50 flex items-center justify-between text-xs font-medium text-skyDeep">
+              <span>${book.year}</span>
+              <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition">
+                Xem chi tiết
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      booksGridEl.querySelectorAll('.book-card').forEach(card => {
+        const openHandler = () => openBookModal(card.dataset.bookId);
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderBooks();
+    });
+
+    resetSearchBtnEl.addEventListener('click', () => {
+      activeCategory = 'Tất cả';
+      searchQuery = '';
+      searchInputEl.value = '';
+      renderCategoryButtons();
+      renderBooks();
+    });
+
+    // Modal chi tiết sách
+    const bookModalEl = document.getElementById('bookModal');
+    const modalContentEl = document.getElementById('modalContent');
+    const closeModalBtnEl = document.getElementById('closeModalBtn');
+
+    function openBookModal(bookId) {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+
+      const copyrightNote = book.isPublicDomain
+        ? `<div class="bg-emerald-50/90 rounded-2xl p-4 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+             <strong>Miễn phí bản quyền (Public Domain):</strong> Tác phẩm đã hết thời hạn bảo hộ quyền tác giả. Bạn có thể đọc toàn văn hợp pháp tại <strong>${book.sourceLabel}</strong>.
+           </div>`
+        : `<div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+             <strong>Ghi chú bản quyền:</strong> Đây là sách còn thời hạn bản quyền. Thiên Chương chỉ tóm tắt và giới thiệu giá trị nổi bật, <strong>không gắn link hay đăng tải toàn văn</strong>.
+           </div>`;
+
+      const readButton = book.isPublicDomain
+        ? `<div class="pt-2">
+             <a href="${book.readUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 transition shadow-sm">
+               <span>Đọc bản miễn phí (${book.sourceLabel})</span>
+               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+               </svg>
+             </a>
+           </div>`
+        : '';
+
+      modalContentEl.innerHTML = `
+        <div class="flex items-center gap-2 flex-wrap mb-3 pr-8">
+          <span class="px-3 py-1 rounded-full bg-skySoft text-skyDeep text-xs font-medium">${book.category}</span>
+          ${book.isPublicDomain ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Miễn phí bản quyền</span>` : ''}
+        </div>
+        <h3 id="modalBookTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink pr-8">${book.title}</h3>
+        <p class="text-sm text-inkSoft mt-1">Tác giả: <strong class="text-ink">${book.author}</strong> • Năm xuất bản gốc: ${book.year}</p>
+
+        <div class="mt-6 space-y-4">
+          <div>
+            <h4 class="font-serif text-base font-semibold text-ink mb-1.5">Nội dung chính</h4>
+            <p class="text-sm text-inkSoft leading-relaxed">${book.detailSummary}</p>
+          </div>
+
+          <div class="bg-skyPale/80 rounded-2xl p-4 border border-skyMist/60">
+            <h4 class="font-serif text-base font-semibold text-ink mb-1.5">Giá trị nổi bật</h4>
+            <p class="text-sm text-inkSoft leading-relaxed">${book.value}</p>
+          </div>
+
+          ${copyrightNote}
+          ${readButton}
+        </div>
+      `;
+
+      bookModalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookModal() {
+      bookModalEl.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtnEl.addEventListener('click', closeBookModal);
+    bookModalEl.addEventListener('click', (e) => {
+      if (e.target === bookModalEl) closeBookModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !bookModalEl.classList.contains('hidden')) closeBookModal();
+    });
+
+    // =================================================================
+    // 4. BẢNG HỎI GỢI Ý SÁCH (4 CÂU HỎI)
+    // =================================================================
+    const quizForm = document.getElementById('quizForm');
+    const resetQuizBtn = document.getElementById('resetQuizBtn');
+    const quizResults = document.getElementById('quizResults');
+    const quizResultsGrid = document.getElementById('quizResultsGrid');
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(quizForm);
+      const mood = formData.get('mood');
+      const genre = formData.get('genre');
+      const pdPref = formData.get('pdPref');
+      const pace = formData.get('pace');
+
+      const scored = BOOKS.map(book => {
+        let score = 0;
+        const reasons = [];
+
+        if (genre !== 'any' && book.category === genre) {
+          score += 4;
+          reasons.push(`đúng thể loại ${genre}`);
+        } else if (genre === 'any') {
+          score += 1;
+        }
+
+        if (pdPref === 'yes' && book.isPublicDomain) {
+          score += 3;
+          reasons.push('có bản miễn phí bản quyền');
+        }
+
+        if (book.tags.mood.includes(mood)) {
+          score += 3;
+          reasons.push('hợp tâm trạng đọc hiện tại');
+        }
+
+        if (book.tags.pace === pace) {
+          score += 2;
+          reasons.push('nhịp độ & độ dài vừa vặn');
+        }
+
+        return { book, score, reasons };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      const topBooks = scored.slice(0, 3);
+
+      quizResultsGrid.innerHTML = topBooks.map(({ book, reasons }) => {
+        const reasonText = reasons.length > 0
+          ? `Gợi ý vì ${reasons.slice(0, 2).join(' và ')}.`
+          : 'Một lựa chọn rất đáng thử cho buổi đọc tiếp theo.';
+        return `
+          <div class="bg-cream rounded-2xl p-5 border border-skyMist/70 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-skyMist text-[11px] font-medium text-skyDeep">${book.category}</span>
+                ${book.isPublicDomain ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Miễn phí</span>` : ''}
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-ink">${book.title}</h3>
+              <p class="text-xs text-inkSoft mb-3">${book.author}</p>
+              <p class="text-xs text-inkSoft leading-relaxed bg-white/80 p-3 rounded-xl border border-skyMist/40">
+                ${reasonText}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="mt-4 w-full py-2.5 rounded-full bg-skySoft text-ink text-xs font-medium hover:bg-skyMist transition open-suggested-btn"
+              data-book-id="${book.id}"
+            >
+              Xem chi tiết sách
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      quizResultsGrid.querySelectorAll('.open-suggested-btn').forEach(btn => {
+        btn.addEventListener('click', () => openBookModal(btn.dataset.bookId));
+      });
+
+      quizResults.classList.remove('hidden');
+      resetQuizBtn.classList.remove('hidden');
+      quizResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    resetQuizBtn.addEventListener('click', () => {
+      quizForm.reset();
+      quizResults.classList.add('hidden');
+      resetQuizBtn.classList.add('hidden');
+      showToast('Đã đặt lại bảng hỏi. Bạn có thể chọn lại nhé!');
+    });
+
+    // Khởi tạo giao diện ban đầu
+    renderCategoryButtons();
+    renderBooks();
+    switchTab('home');
+  </script>
+</body>
+</html>
