@@ -1,392 +1,297 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khám phá sách | Thiên Chương</title>
+const BOOKS = [
+  // --- 16 SÁCH PUBLIC DOMAIN (MIỄN PHÍ BẢN QUYỀN) ---
+  {
+    id: 'so-do',
+    title: 'Số Đỏ',
+    author: 'Vũ Trọng Phụng',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/S%E1%BB%91_%C4%91%E1%BB%8F',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1936',
+    coverTone: 'from-amber-100 to-creamDark',
+    summary: 'Tiểu thuyết trào phúng xuất sắc khắc họa xã hội thành thị đầu thế kỷ XX qua nhân vật Xuân Tóc Đỏ với nhiều tình huống châm biếm sắc sảo.',
+    detailSummary: 'Bằng ngòi bút hiện thực và giọng điệu giễu nhại độc đáo, Vũ Trọng Phụng phơi bày những nghịch lý của phong trào "Âu hóa" nửa mùa. Đằng sau tiếng cười là sự suy ngẫm sâu sắc về giá trị thật – giả trong đời sống.',
+    value: 'Rèn tư duy phản biện, cảm thụ nghệ thuật trào phúng và hiểu thêm về văn học Việt Nam hiện đại.',
+    tags: { mood: ['to-mo'], pace: 'vua' }
+  },
+  {
+    id: 'tat-den',
+    title: 'Tắt Đèn',
+    author: 'Ngô Tất Tố',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/T%E1%BA%AFt_%C4%91%C3%A8n',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1939',
+    coverTone: 'from-slate-200 to-skySoft',
+    summary: 'Bức tranh chân thực về thân phận người nông dân dưới ách sưu thuế xưa thông qua nhân vật chị Dậu giàu lòng yêu thương và phản kháng.',
+    detailSummary: 'Tắt Đèn tái hiện sinh động những ngày sưu thuế khắc nghiệt ở làng quê Bắc Bộ trước Cách mạng tháng Tám. Hình ảnh chị Dậu kiên cường bảo vệ chồng con là một trong những hình tượng đẹp nhất của văn học hiện thực phê phán.',
+    value: 'Nuôi dưỡng lòng trắc ẩn, sự đồng cảm với con người và trân trọng giá trị lịch sử – nhân văn.',
+    tags: { mood: ['hoai-niem', 'nhe-nhang'], pace: 'vua' }
+  },
+  {
+    id: 'chi-pheo',
+    title: 'Chí Phèo',
+    author: 'Nam Cao',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/Ch%C3%AD_Ph%C3%A8o',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1941',
+    coverTone: 'from-skySoft to-creamDark',
+    summary: 'Bi kịch bị cự tuyệt quyền làm người của Chí Phèo tại làng Vũ Đại và tia sáng nhân tính bừng lên từ bát cháo hành của Thị Nở.',
+    detailSummary: 'Với nghệ thuật miêu tả tâm lý bậc thầy, Nam Cao đặt ra câu hỏi lớn về bản chất con người và sức mạnh của lòng thương yêu. Truyện ngắn tuy không dài nhưng để lại dư âm sâu sắc cho nhiều thế hệ học sinh.',
+    value: 'Giúp người đọc nhìn nhận con người đa chiều hơn và tin vào sức mạnh chữa lành của sự tử tế.',
+    tags: { mood: ['hoai-niem'], pace: 'ngan' }
+  },
+  {
+    id: 'lao-hac',
+    title: 'Lão Hạc',
+    author: 'Nam Cao',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/L%C3%A3o_H%E1%BA%A1c',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1943',
+    coverTone: 'from-emerald-100 to-skyPale',
+    summary: 'Câu chuyện cảm động về người cha nghèo giữ trọn mảnh vườn cho con và chọn giữ phẩm giá trong sạch giữa hoàn cảnh cùng cực.',
+    detailSummary: 'Qua lời kể của ông giáo, Lão Hạc hiện lên mộc mạc, hiền hậu và giàu lòng tự trọng. Cuộc trò chuyện về cậu Vàng và sự hy sinh thầm lặng của lão là điểm sáng nhân đạo đầy ám ảnh.',
+    value: 'Bồi đắp tình cảm gia đình, lòng tự trọng và cách nhìn trân trọng đối với những người lao động bình dị.',
+    tags: { mood: ['hoai-niem', 'nhe-nhang'], pace: 'ngan' }
+  },
+  {
+    id: 'bi-vo',
+    title: 'Bỉ Vỏ',
+    author: 'Nguyên Hồng',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/B%E1%BB%89_v%E1%BB%8F',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1938',
+    coverTone: 'from-skyPale to-amber-100',
+    summary: 'Tiểu thuyết đầu tay đầy xúc cảm của Nguyên Hồng kể về cuộc đời chìm nổi của Tám Bính – một cô gái hiền lành bị dòng đời xô đẩy.',
+    detailSummary: 'Với văn phong tha thiết và đậm chất nhân văn, Nguyên Hồng đi sâu vào thế giới của những kiếp người dưới đáy xã hội cảng Hải Phòng xưa, luôn hướng ngòi bút về phần thiện lương sâu thẳm bên trong họ.',
+    value: 'Khơi gợi sự cảm thông sâu sắc với những số phận kém may mắn trong xã hội.',
+    tags: { mood: ['hoai-niem'], pace: 'sau' }
+  },
+  {
+    id: 'truyen-kieu',
+    title: 'Truyện Kiều',
+    author: 'Nguyễn Du',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/Truy%E1%BB%87n_Ki%E1%BB%81u',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1820',
+    coverTone: 'from-skySoft to-amber-50',
+    summary: 'Kiệt tác thơ Nôm lục bát kể về cuộc đời mười lăm năm lưu lạc của Thúy Kiều với vẻ đẹp ngôn ngữ và chiều sâu nhân đạo vượt thời đại.',
+    detailSummary: 'Với 3.254 câu thơ lục bát trau chuốt, Nguyễn Du đã khắc họa tài tình nỗi đau, lòng hiếu thảo, tình yêu và khát vọng tự do của con người trong xã hội phong kiến.',
+    value: 'Cảm nhận đỉnh cao nghệ thuật ngôn ngữ tiếng Việt và bồi đắp lòng nhân ái sâu sắc.',
+    tags: { mood: ['hoai-niem', 'nhe-nhang'], pace: 'sau' }
+  },
+  {
+    id: 'giong-to',
+    title: 'Giông Tố',
+    author: 'Vũ Trọng Phụng',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/Gi%C3%B4ng_t%E1%BB%91',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1936',
+    coverTone: 'from-slate-200 to-creamDark',
+    summary: 'Tiểu thuyết hiện thực sắc bén phơi bày mặt tối quyền lực và đồng tiền qua chuỗi bi kịch xoay quanh gia đình Nghị Hách.',
+    detailSummary: 'Giông Tố mang nhịp truyện kịch tính, kết cấu chặt chẽ và cái nhìn châm biếm sâu cay của Vũ Trọng Phụng trước những biến động đạo đức trong xã hội giao thời.',
+    value: 'Rèn góc nhìn xã hội sắc sảo và hiểu rõ hơn sức ảnh hưởng của lòng tham, quyền lực.',
+    tags: { mood: ['to-mo', 'hoai-niem'], pace: 'sau' }
+  },
+  {
+    id: 'pride-and-prejudice',
+    title: 'Kiêu Hãnh và Định Kiến',
+    author: 'Jane Austen',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/1342',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1813',
+    coverTone: 'from-skySoft to-skyMist',
+    summary: 'Tác phẩm kinh điển dí dỏm xoay quanh Elizabeth Bennet và ngài Darcy, nơi tình yêu vượt qua những định kiến ban đầu của xã hội Anh thế kỷ XIX.',
+    detailSummary: 'Pride and Prejudice nổi tiếng với lối đối thoại thông minh, tinh tế và khắc họa nhân vật sống động. Qua hành trình nhận ra sai lầm của chính mình, hai nhân vật chính dần trưởng thành và thấu hiểu nhau hơn.',
+    value: 'Nhắc nhở chúng ta không vội phán xét qua vẻ bề ngoài và học cách lắng nghe trước khi kết luận.',
+    tags: { mood: ['nhe-nhang', 'hoai-niem'], pace: 'sau' }
+  },
+  {
+    id: 'alice-wonderland',
+    title: 'Alice ở Xứ Sở Thần Tiên',
+    author: 'Lewis Carroll',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/11',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1865',
+    coverTone: 'from-skyPale to-emerald-100',
+    summary: 'Cuộc phiêu lưu kỳ ảo của cô bé Alice sau khi đuổi theo chú Thỏ Trắng rơi xuống một thế giới đầy những nhân vật kỳ lạ và câu đố thú vị.',
+    detailSummary: 'Không chỉ là truyện cổ tích cho trẻ em, Alice’s Adventures in Wonderland còn đầy ắp sự hài hước logic, trò chơi ngôn từ và trí tưởng tượng bay bổng. Rất phù hợp cho một buổi đọc thư giãn hoặc luyện đọc tiếng Anh.',
+    value: 'Kích thích trí tưởng tượng, sự tò mò và niềm vui khám phá những góc nhìn không lối mòn.',
+    tags: { mood: ['to-mo', 'nhe-nhang'], pace: 'ngan' }
+  },
+  {
+    id: 'sherlock-holmes',
+    title: 'Sherlock Holmes: Những cuộc phiêu lưu',
+    author: 'Arthur Conan Doyle',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/1661',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1892',
+    coverTone: 'from-slate-200 to-skyMist',
+    summary: 'Tuyển tập truyện trinh thám kinh điển theo chân thám tử tài ba Sherlock Holmes và bác sĩ Watson phá giải những vụ án bí ẩn tại London.',
+    detailSummary: 'Từ những dấu vết rất nhỏ như vệt bùn, chiếc đồng hồ hay nét chữ, Holmes suy luận sắc bén để tìm ra sự thật. Nhịp truyện gọn gàng, lôi cuốn khiến đây là bộ sách tuyệt vời để bắt đầu yêu thích thể loại trinh thám.',
+    value: 'Rèn luyện khả năng quan sát tỉ mỉ, tư duy logic và thói quen đặt câu hỏi.',
+    tags: { mood: ['to-mo'], pace: 'vua' }
+  },
+  {
+    id: 'wuthering-heights',
+    title: 'Đồi Gió Hú',
+    author: 'Emily Brontë',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/768',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1847',
+    coverTone: 'from-slate-200 to-skyPale',
+    summary: 'Câu chuyện dữ dội và đầy ám ảnh trên vùng đồng hoang Yorkshire về mối tình mãnh liệt nhưng nhiều bi kịch giữa Heathcliff và Catherine.',
+    detailSummary: 'Với cấu trúc kể chuyện lồng ghép độc đáo, Emily Brontë xây dựng một không khí lãng mạn – u hoài đặc trưng, nơi cảm xúc con người hòa cùng gió núi và thiên nhiên khắc nghiệt.',
+    value: 'Cảm nhận chiều sâu tâm lý phức tạp và nghệ thuật kể chuyện độc đáo của văn học Anh thế kỷ XIX.',
+    tags: { mood: ['hoai-niem'], pace: 'sau' }
+  },
+  {
+    id: 'jane-eyre',
+    title: 'Jane Eyre',
+    author: 'Charlotte Brontë',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/1260',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1847',
+    coverTone: 'from-skyPale to-creamDark',
+    summary: 'Hành trình trưởng thành đầy nghị lực của cô gái mồ côi Jane Eyre, luôn giữ vững lòng tự trọng và khát vọng bình đẳng trong tình yêu lẫn cuộc sống.',
+    detailSummary: 'Từ tuổi thơ khắc nghiệt đến khi trở thành gia sư tại điền trang Thornfield, Jane Eyre nổi bật bởi trí tuệ, sự độc lập và tiếng nói nội tâm mạnh mẽ hiếm thấy thời bấy giờ.',
+    value: 'Truyền cảm hứng về bản lĩnh sống độc lập, sự trung thực và lòng tự trọng.',
+    tags: { mood: ['truyen-cam-hung', 'hoai-niem'], pace: 'sau' }
+  },
+  {
+    id: 'the-great-gatsby',
+    title: 'Gatsby Vĩ Đại',
+    author: 'F. Scott Fitzgerald',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/64317',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1925',
+    coverTone: 'from-amber-100 to-skyMist',
+    summary: 'Bức tranh hoa lệ mà cô đơn về nước Mỹ thập niên 1920, xoay quanh những bữa tiệc xa hoa của triệu phú bí ẩn Jay Gatsby và giấc mơ không thành.',
+    detailSummary: 'Qua lời kể tinh tế của Nick Carraway, tiểu thuyết đặt ra câu hỏi về "Giấc mơ Mỹ", ảo vọng về quá khứ và cái giá của những kỳ vọng quá lớn.',
+    value: 'Ngòi bút giàu hình ảnh, nhịp truyện gọn gàng và mang lại nhiều suy ngẫm về giá trị sống.',
+    tags: { mood: ['hoai-niem', 'to-mo'], pace: 'vua' }
+  },
+  {
+    id: 'frankenstein',
+    title: 'Frankenstein',
+    author: 'Mary Shelley',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/84',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1818',
+    coverTone: 'from-emerald-50 to-slate-200',
+    summary: 'Tác phẩm mở đường cho tiểu thuyết khoa học viễn tưởng về nhà khoa học Victor Frankenstein và sinh vật do chính anh tạo ra.',
+    detailSummary: 'Vượt xa một câu chuyện kỳ bí, Frankenstein chất vấn trách nhiệm của người sáng tạo, nỗi cô đơn của sự khác biệt và ranh giới giữa tham vọng với đạo đức.',
+    value: 'Kích thích tư duy về khoa học, đạo đức và sự đồng cảm với những cá thể lạc lõng.',
+    tags: { mood: ['to-mo'], pace: 'vua' }
+  },
+  {
+    id: 'monte-cristo',
+    title: 'Bá Tước Monte Cristo',
+    author: 'Alexandre Dumas',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/1184',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1844',
+    coverTone: 'from-skySoft to-slate-200',
+    summary: 'Bản anh hùng ca phiêu lưu lôi cuốn về Edmond Dantès — chàng thủy thủ bị phản bội, vượt ngục và trở lại dưới danh nghĩa Bá tước Monte Cristo.',
+    detailSummary: 'Với cốt truyện ngoạn mục, nhiều nút thắt bất ngờ và hệ thống nhân vật phong phú, tác phẩm dẫn dắt người đọc đi qua hành trình của công lý, sự tha thứ và hy vọng.',
+    value: 'Rèn sự kiên trì và suy ngẫm về ranh giới giữa công lý với sự buông bỏ.',
+    tags: { mood: ['to-mo', 'truyen-cam-hung'], pace: 'sau' }
+  },
+  {
+    id: 'tom-sawyer',
+    title: 'Những Cuộc Phiêu Lưu Của Tom Sawyer',
+    author: 'Mark Twain',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/74',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1876',
+    coverTone: 'from-emerald-100 to-skySoft',
+    summary: 'Những trò nghịch ngợm lém lỉnh và chuyến phiêu lưu đầy tiếng cười của cậu bé Tom Sawyer bên dòng sông Mississippi yên bình.',
+    detailSummary: 'Với giọng văn hóm hỉnh và ấm áp, Mark Twain tái hiện trọn vẹn tinh thần tự do, trí tò mò và tình bạn trong sáng của tuổi học trò.',
+    value: 'Mang lại năng lượng vui tươi, nhẹ nhàng và gợi nhớ những kỷ niệm tuổi thơ đẹp đẽ.',
+    tags: { mood: ['nhe-nhang', 'to-mo'], pace: 'vua' }
+  },
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            skySoft: '#DCEEFB',
-            skyPale: '#EEF7FD',
-            skyMist: '#B8DCF5',
-            skyDeep: '#4B7FA3',
-            cream: '#FCF9F2',
-            creamDark: '#F4EFE3',
-            ink: '#2E4052',
-            inkSoft: '#5A7085',
-            daisyGold: '#E8C56E',
-          },
-          fontFamily: {
-            serif: ['"Lora"', 'Georgia', 'serif'],
-            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 14px 36px -12px rgba(75, 127, 163, 0.16)',
-            card: '0 8px 24px -8px rgba(46, 64, 82, 0.08)',
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      background-color: #FCF9F2;
-      color: #2E4052;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background-image:
-        radial-gradient(circle at 10% 8%, rgba(220, 238, 251, 0.72) 0%, transparent 42%),
-        radial-gradient(circle at 90% 15%, rgba(184, 220, 245, 0.5) 0%, transparent 40%),
-        radial-gradient(circle at 50% 92%, rgba(220, 238, 251, 0.55) 0%, transparent 48%);
-      background-attachment: fixed;
-    }
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .animate-modal { animation: fadeInScale 0.22s ease-out forwards; }
-  </style>
-</head>
-<body class="antialiased min-h-screen flex flex-col selection:bg-skySoft selection:text-ink">
-
-  <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-skyMist/50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
-        <a href="index.html" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-skySoft flex items-center justify-center border border-skyMist/70 shadow-sm group-hover:scale-105 transition">
-            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" aria-hidden="true">
-              <g fill="#FFFFFF" stroke="#DCEEFB" stroke-width="1">
-                <ellipse cx="32" cy="14" rx="6" ry="12"/><ellipse cx="32" cy="50" rx="6" ry="12"/>
-                <ellipse cx="14" cy="32" rx="12" ry="6"/><ellipse cx="50" cy="32" rx="12" ry="6"/>
-                <ellipse cx="19" cy="19" rx="6" ry="11" transform="rotate(-45 19 19)"/>
-                <ellipse cx="45" cy="45" rx="6" ry="11" transform="rotate(-45 45 45)"/>
-                <ellipse cx="45" cy="19" rx="6" ry="11" transform="rotate(45 45 19)"/>
-                <ellipse cx="19" cy="45" rx="6" ry="11" transform="rotate(45 19 45)"/>
-              </g>
-              <circle cx="32" cy="32" r="8" fill="#E8C56E"/>
-            </svg>
-          </div>
-          <div>
-            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink leading-none">Thiên Chương</span>
-            <span class="block text-[10px] sm:text-[11px] text-inkSoft tracking-wide mt-0.5">Góp nhặt ngàn trang, mở lối muôn phương</span>
-          </div>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium" aria-label="Điều hướng chính">
-          <a href="index.html" class="px-4 py-2 rounded-full text-inkSoft hover:bg-skySoft/70 hover:text-ink transition">Trang chủ</a>
-          <a href="kham-pha.html" class="px-4 py-2 rounded-full bg-skyDeep text-white shadow-sm">Khám phá sách</a>
-          <a href="goi-y.html" class="px-4 py-2 rounded-full text-inkSoft hover:bg-skySoft/70 hover:text-ink transition">Gợi ý sách</a>
-          <a href="chia-se.html" class="px-4 py-2 rounded-full text-inkSoft hover:bg-skySoft/70 hover:text-ink transition">Góc chia sẻ</a>
-        </nav>
-
-        <button id="mobileMenuBtn" type="button" aria-label="Mở menu điều hướng" class="md:hidden p-2 rounded-xl bg-skyPale text-ink border border-skyMist/60 hover:bg-skySoft transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenu" class="hidden md:hidden border-t border-skyMist/50 bg-cream/95 backdrop-blur-md">
-      <div class="px-4 py-3 space-y-1 text-sm font-medium">
-        <a href="index.html" class="block px-4 py-2.5 rounded-xl text-inkSoft hover:bg-skySoft/50 hover:text-ink transition">Trang chủ</a>
-        <a href="kham-pha.html" class="block px-4 py-2.5 rounded-xl bg-skySoft text-ink font-semibold">Khám phá sách</a>
-        <a href="goi-y.html" class="block px-4 py-2.5 rounded-xl text-inkSoft hover:bg-skySoft/50 hover:text-ink transition">Gợi ý sách</a>
-        <a href="chia-se.html" class="block px-4 py-2.5 rounded-xl text-inkSoft hover:bg-skySoft/50 hover:text-ink transition">Góc chia sẻ</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-1 py-10 sm:py-14">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs font-semibold uppercase tracking-widest text-skyDeep">Thư viện giới thiệu & Public Domain</span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">Khám phá sách</h1>
-        <p class="text-sm sm:text-base text-inkSoft mt-2.5">
-          Gồm <strong>16 tác phẩm miễn phí bản quyền</strong> có liên kết đọc toàn văn hợp pháp (Wikisource / Project Gutenberg) và <strong>4 sách hiện đại</strong> chỉ tóm tắt giới thiệu.
-        </p>
-      </div>
-
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 glass-card p-4 rounded-3xl border border-skyMist/70 shadow-sm">
-        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0"></div>
-        <div class="relative w-full lg:w-72 shrink-0">
-          <svg class="w-4 h-4 text-inkSoft absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Tìm tên sách hoặc tác giả..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-cream border border-skyMist text-sm text-ink placeholder:text-inkSoft/70 focus:outline-none focus:ring-2 focus:ring-skyDeep/30 focus:border-skyDeep transition"
-          />
-        </div>
-      </div>
-
-      <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-      <div id="emptyBooksState" class="hidden text-center py-12 glass-card rounded-3xl border border-dashed border-skyMist mt-4">
-        <p class="font-serif text-lg text-ink">Chưa tìm thấy cuốn sách phù hợp</p>
-        <p class="text-sm text-inkSoft mt-1">Bạn thử đổi từ khóa hoặc chọn lại bộ lọc "Tất cả" nhé.</p>
-        <button id="resetSearchBtn" type="button" class="mt-4 px-5 py-2 rounded-full bg-skySoft text-ink text-sm font-medium hover:bg-skyMist transition">
-          Xem tất cả 20 đầu sách
-        </button>
-      </div>
-    </div>
-  </main>
-
-  <footer class="mt-auto py-8 bg-skyPale/60 border-t border-skyMist/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <p class="text-sm text-ink">
-        <strong class="font-serif font-semibold">Thiên Chương</strong> – Bùi Lê Quang Minh (10 Pháp, THPT chuyên Thăng Long)
-      </p>
-      <div class="flex items-center gap-4 text-xs text-inkSoft">
-        <a href="https://www.facebook.com/profile.php?id=61598054547767" target="_blank" rel="noopener noreferrer" class="hover:text-skyDeep transition font-medium">Fanpage</a>
-        <span>•</span>
-        <a href="https://forms.gle/BA3bbVY5cz5RreNq9" target="_blank" rel="noopener noreferrer" class="hover:text-skyDeep transition font-medium">Gửi bài viết</a>
-        <span>•</span>
-        <span>© 2026</span>
-      </div>
-    </div>
-  </footer>
-
-  <div id="bookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
-    <div class="animate-modal bg-cream w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-skyMist shadow-2xl p-6 sm:p-8 relative">
-      <button id="closeModalBtn" type="button" aria-label="Đóng cửa sổ chi tiết sách" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-skyPale text-ink hover:bg-skySoft flex items-center justify-center transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <script src="books.js"></script>
-  <script>
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
-    });
-
-    const bookList = typeof BOOKS !== 'undefined' && Array.isArray(BOOKS) ? BOOKS : [];
-    const CATEGORIES = [
-      'Tất cả',
-      'Miễn phí bản quyền',
-      'Văn học Việt Nam',
-      'Văn học nước ngoài',
-      'Tư duy & Đời sống'
-    ];
-
-    let activeCategory = 'Tất cả';
-    let searchQuery = '';
-
-    const categoryFiltersEl = document.getElementById('categoryFilters');
-    const booksGridEl = document.getElementById('booksGrid');
-    const searchInputEl = document.getElementById('searchInput');
-    const emptyBooksStateEl = document.getElementById('emptyBooksState');
-    const resetSearchBtnEl = document.getElementById('resetSearchBtn');
-
-    function renderCategoryButtons() {
-      categoryFiltersEl.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat === activeCategory;
-        return `
-          <button
-            type="button"
-            data-category="${cat}"
-            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${
-              isActive
-                ? 'bg-skyDeep text-white border-skyDeep shadow-sm'
-                : 'bg-cream text-inkSoft border-skyMist hover:bg-skySoft/70 hover:text-ink'
-            }"
-          >
-            ${cat}
-          </button>
-        `;
-      }).join('');
-
-      categoryFiltersEl.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.dataset.category;
-          renderCategoryButtons();
-          renderBooks();
-        });
-      });
-    }
-
-    function renderBooks() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = bookList.filter(book => {
-        const matchCat =
-          activeCategory === 'Tất cả' ||
-          (activeCategory === 'Miễn phí bản quyền' && book.isPublicDomain) ||
-          book.category === activeCategory;
-        const matchQ =
-          !q ||
-          book.title.toLowerCase().includes(q) ||
-          book.author.toLowerCase().includes(q) ||
-          book.category.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      if (filtered.length === 0) {
-        booksGridEl.innerHTML = '';
-        emptyBooksStateEl.classList.remove('hidden');
-        return;
-      }
-
-      emptyBooksStateEl.classList.add('hidden');
-      booksGridEl.innerHTML = filtered.map(book => `
-        <article
-          class="book-card group glass-card rounded-3xl border border-skyMist/70 shadow-card hover:shadow-soft transition transform hover:-translate-y-1 overflow-hidden flex flex-col cursor-pointer"
-          data-book-id="${book.id}"
-          tabindex="0"
-          role="button"
-          aria-label="Xem chi tiết sách ${book.title}"
-        >
-          <div class="h-36 bg-gradient-to-br ${book.coverTone} p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="px-2.5 py-1 rounded-full bg-white/85 text-ink text-[11px] font-medium backdrop-blur-sm">
-                ${book.category}
-              </span>
-              ${book.isPublicDomain
-                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100/95 text-emerald-800 border border-emerald-200 text-[10px] font-semibold">Miễn phí bản quyền</span>`
-                : `<span class="px-2.5 py-1 rounded-full bg-white/75 text-inkSoft text-[10px] font-medium">Chỉ giới thiệu</span>`
-              }
-            </div>
-            <div>
-              <h2 class="font-serif text-xl font-semibold text-ink leading-snug line-clamp-2">${book.title}</h2>
-              <p class="text-xs text-inkSoft font-medium mt-0.5">${book.author}</p>
-            </div>
-          </div>
-
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <p class="text-sm text-inkSoft leading-relaxed">${book.summary}</p>
-            <div class="mt-4 pt-3 border-t border-skyMist/50 flex items-center justify-between text-xs font-medium text-skyDeep">
-              <span>${book.year}</span>
-              <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition">
-                Xem chi tiết
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                </svg>
-              </span>
-            </div>
-          </div>
-        </article>
-      `).join('');
-
-      booksGridEl.querySelectorAll('.book-card').forEach(card => {
-        const openHandler = () => openBookModal(card.dataset.bookId);
-        card.addEventListener('click', openHandler);
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openHandler();
-          }
-        });
-      });
-    }
-
-    searchInputEl.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderBooks();
-    });
-
-    resetSearchBtnEl.addEventListener('click', () => {
-      activeCategory = 'Tất cả';
-      searchQuery = '';
-      searchInputEl.value = '';
-      renderCategoryButtons();
-      renderBooks();
-    });
-
-    const bookModalEl = document.getElementById('bookModal');
-    const modalContentEl = document.getElementById('modalContent');
-    const closeModalBtnEl = document.getElementById('closeModalBtn');
-
-    function openBookModal(bookId) {
-      const book = bookList.find(b => b.id === bookId);
-      if (!book) return;
-
-      const copyrightNote = book.isPublicDomain
-        ? `<div class="bg-emerald-50/90 rounded-2xl p-4 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
-             <strong>Miễn phí bản quyền (Public Domain):</strong> Tác phẩm đã hết thời hạn bảo hộ quyền tác giả. Bạn có thể đọc toàn văn hợp pháp tại <strong>${book.sourceLabel}</strong>.
-           </div>`
-        : `<div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-             <strong>Ghi chú bản quyền:</strong> Đây là sách còn thời hạn bản quyền. Thiên Chương chỉ tóm tắt và giới thiệu giá trị nổi bật, <strong>không gắn link hay đăng tải toàn văn</strong>.
-           </div>`;
-
-      const readButton = book.isPublicDomain
-        ? `<div class="pt-2">
-             <a href="${book.readUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 transition shadow-sm">
-               <span>Đọc bản miễn phí (${book.sourceLabel})</span>
-               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-               </svg>
-             </a>
-           </div>`
-        : '';
-
-      modalContentEl.innerHTML = `
-        <div class="flex items-center gap-2 flex-wrap mb-3 pr-8">
-          <span class="px-3 py-1 rounded-full bg-skySoft text-skyDeep text-xs font-medium">${book.category}</span>
-          ${book.isPublicDomain ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Miễn phí bản quyền</span>` : ''}
-        </div>
-        <h3 id="modalBookTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink pr-8">${book.title}</h3>
-        <p class="text-sm text-inkSoft mt-1">Tác giả: <strong class="text-ink">${book.author}</strong> • Năm xuất bản gốc: ${book.year}</p>
-
-        <div class="mt-6 space-y-4">
-          <div>
-            <h4 class="font-serif text-base font-semibold text-ink mb-1.5">Nội dung chính</h4>
-            <p class="text-sm text-inkSoft leading-relaxed">${book.detailSummary}</p>
-          </div>
-          <div class="bg-skyPale/80 rounded-2xl p-4 border border-skyMist/60">
-            <h4 class="font-serif text-base font-semibold text-ink mb-1.5">Giá trị nổi bật</h4>
-            <p class="text-sm text-inkSoft leading-relaxed">${book.value}</p>
-          </div>
-          ${copyrightNote}
-          ${readButton}
-        </div>
-      `;
-
-      bookModalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeBookModal() {
-      bookModalEl.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    closeModalBtnEl.addEventListener('click', closeBookModal);
-    bookModalEl.addEventListener('click', (e) => {
-      if (e.target === bookModalEl) closeBookModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !bookModalEl.classList.contains('hidden')) closeBookModal();
-    });
-
-    renderCategoryButtons();
-    renderBooks();
-
-    const initialBook = new URLSearchParams(window.location.search).get('book');
-    if (initialBook) openBookModal(initialBook);
-  </script>
-</body>
-</html>
+  // --- 4 SÁCH HIỆN ĐẠI (CHỈ TÓM TẮT GIỚI THIỆU, KHÔNG CÓ LINK TOÀN VĂN) ---
+  {
+    id: 'nha-gia-kim',
+    title: 'Nhà Giả Kim',
+    author: 'Paulo Coelho',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: false,
+    year: '1988',
+    coverTone: 'from-amber-100 to-skySoft',
+    summary: 'Hành trình đi tìm kho báu của chàng chăn cừu Santiago từ Tây Ban Nha đến Ai Cập, học cách lắng nghe ước mơ và dấu hiệu của cuộc đời.',
+    detailSummary: 'Viết như một truyện ngụ ngôn hiện đại, Nhà Giả Kim kể về việc dám bước ra khỏi vùng an toàn. Trên đường đi, Santiago nhận ra giá trị thật sự không chỉ nằm ở đích đến mà ở chính sự trưởng thành của bản thân.',
+    value: 'Khơi dậy động lực theo đuổi ước mơ, sự kiên nhẫn và niềm tin vào hành trình riêng.',
+    tags: { mood: ['truyen-cam-hung', 'to-mo'], pace: 'vua' }
+  },
+  {
+    id: 'rung-na-uy',
+    title: 'Rừng Na Uy',
+    author: 'Haruki Murakami',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: false,
+    year: '1987',
+    coverTone: 'from-slate-200 to-skyPale',
+    summary: 'Bản tình ca man mác về ký ức tuổi trẻ, sự cô đơn và hành trình đối diện với mất mát của Toru Watanabe giữa Tokyo cuối thập niên 1960.',
+    detailSummary: 'Lấy cảm hứng từ một ca khúc của The Beatles, cuốn sách đan xen âm nhạc, văn học và những khoảng lặng nội tâm, tạo nên không gian văn chương trầm lắng đặc trưng của Murakami.',
+    value: 'Mang lại trải nghiệm đọc sâu lắng, gợi suy tư về ký ức và sự đồng cảm.',
+    tags: { mood: ['hoai-niem'], pace: 'sau' }
+  },
+  {
+    id: 'hoa-vang-co-xanh',
+    title: 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh',
+    author: 'Nguyễn Nhật Ánh',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: false,
+    year: '2010',
+    coverTone: 'from-emerald-100 to-amber-100',
+    summary: 'Những trang nhật ký tuổi thơ trong trẻo, hồn nhiên của hai anh em Thiều và Tường tại một làng quê nghèo ven biển miền Trung.',
+    detailSummary: 'Từ chuyện giận hờn nhỏ bé, trò chơi dân gian đến tình cảm gia đình ấm áp, cuốn sách nhẹ nhàng đưa người đọc trở về những ngày thơ bé đầy nắng gió và bao dung.',
+    value: 'Nuôi dưỡng tình anh em, tình làng nghĩa xóm và vẻ đẹp bình dị của tuổi thơ Việt Nam.',
+    tags: { mood: ['nhe-nhang', 'hoai-niem'], pace: 'vua' }
+  },
+  {
+    id: 'ca-phe-cung-tony',
+    title: 'Cà Phê Cùng Tony',
+    author: 'Tony Buổi Sáng',
+    category: 'Tư duy & Đời sống',
+    isPublicDomain: false,
+    year: '2014',
+    coverTone: 'from-creamDark to-skySoft',
+    summary: 'Tập hợp những câu chuyện ngắn hài hước, thẳng thắn về kỹ năng sống, tinh thần tự học và thái độ cầu tiến dành cho người trẻ Việt Nam.',
+    detailSummary: 'Bằng giọng văn dí dỏm và gần gũi, cuốn sách chia sẻ nhiều bài học thực tế về cách ứng xử, làm việc nhóm, ngoại ngữ và chuẩn bị hành trang bước vào đời.',
+    value: 'Tiếp thêm năng lượng tích cực, tinh thần tự lập và ý thức rèn luyện bản thân mỗi ngày.',
+    tags: { mood: ['truyen-cam-hung'], pace: 'ngan' }
+  }
+];
