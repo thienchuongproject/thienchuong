@@ -1,5 +1,5 @@
 const BOOKS = [
-  // --- 16 SÁCH PUBLIC DOMAIN (MIỄN PHÍ BẢN QUYỀN) ---
+  // --- 16 SÁCH PUBLIC DOMAIN GỐC ---
   {
     id: 'so-do',
     title: 'Số Đỏ',
@@ -131,7 +131,7 @@ const BOOKS = [
     year: '1865',
     coverTone: 'from-skyPale to-emerald-100',
     summary: 'Cuộc phiêu lưu kỳ ảo của cô bé Alice sau khi đuổi theo chú Thỏ Trắng rơi xuống một thế giới đầy những nhân vật kỳ lạ và câu đố thú vị.',
-    detailSummary: 'Không chỉ là truyện cổ tích cho trẻ em, Alice’s Adventures in Wonderland còn đầy ắp sự hài hước logic, trò chơi ngôn từ và trí tưởng tượng bay bổng. Rất phù hợp cho một buổi đọc thư giãn hoặc luyện đọc tiếng Anh.',
+    detailSummary: 'Không chỉ là truyện cổ tích cho trẻ em, Alice’s Adventures in Wonderland còn đầy ắp sự hài hước logic, trò chơi ngôn từ và trí tưởng tượng bay bổng.',
     value: 'Kích thích trí tưởng tượng, sự tò mò và niềm vui khám phá những góc nhìn không lối mòn.',
     tags: { mood: ['to-mo', 'nhe-nhang'], pace: 'ngan' }
   },
@@ -146,7 +146,7 @@ const BOOKS = [
     year: '1892',
     coverTone: 'from-slate-200 to-skyMist',
     summary: 'Tuyển tập truyện trinh thám kinh điển theo chân thám tử tài ba Sherlock Holmes và bác sĩ Watson phá giải những vụ án bí ẩn tại London.',
-    detailSummary: 'Từ những dấu vết rất nhỏ như vệt bùn, chiếc đồng hồ hay nét chữ, Holmes suy luận sắc bén để tìm ra sự thật. Nhịp truyện gọn gàng, lôi cuốn khiến đây là bộ sách tuyệt vời để bắt đầu yêu thích thể loại trinh thám.',
+    detailSummary: 'Từ những dấu vết rất nhỏ như vệt bùn, chiếc đồng hồ hay nét chữ, Holmes suy luận sắc bén để tìm ra sự thật.',
     value: 'Rèn luyện khả năng quan sát tỉ mỉ, tư duy logic và thói quen đặt câu hỏi.',
     tags: { mood: ['to-mo'], pace: 'vua' }
   },
@@ -161,7 +161,7 @@ const BOOKS = [
     year: '1847',
     coverTone: 'from-slate-200 to-skyPale',
     summary: 'Câu chuyện dữ dội và đầy ám ảnh trên vùng đồng hoang Yorkshire về mối tình mãnh liệt nhưng nhiều bi kịch giữa Heathcliff và Catherine.',
-    detailSummary: 'Với cấu trúc kể chuyện lồng ghép độc đáo, Emily Brontë xây dựng một không khí lãng mạn – u hoài đặc trưng, nơi cảm xúc con người hòa cùng gió núi và thiên nhiên khắc nghiệt.',
+    detailSummary: 'Với cấu trúc kể chuyện lồng ghép độc đáo, Emily Brontë xây dựng một không khí lãng mạn – u hoài đặc trưng.',
     value: 'Cảm nhận chiều sâu tâm lý phức tạp và nghệ thuật kể chuyện độc đáo của văn học Anh thế kỷ XIX.',
     tags: { mood: ['hoai-niem'], pace: 'sau' }
   },
@@ -175,8 +175,8 @@ const BOOKS = [
     sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
     year: '1847',
     coverTone: 'from-skyPale to-creamDark',
-    summary: 'Hành trình trưởng thành đầy nghị lực của cô gái mồ côi Jane Eyre, luôn giữ vững lòng tự trọng và khát vọng bình đẳng trong tình yêu lẫn cuộc sống.',
-    detailSummary: 'Từ tuổi thơ khắc nghiệt đến khi trở thành gia sư tại điền trang Thornfield, Jane Eyre nổi bật bởi trí tuệ, sự độc lập và tiếng nói nội tâm mạnh mẽ hiếm thấy thời bấy giờ.',
+    summary: 'Hành trình trưởng thành đầy nghị lực của cô gái mồ côi Jane Eyre, luôn giữ vững lòng tự trọng và khát vọng bình đẳng.',
+    detailSummary: 'Từ tuổi thơ khắc nghiệt đến khi trở thành gia sư tại điền trang Thornfield, Jane Eyre nổi bật bởi trí tuệ và sự độc lập.',
     value: 'Truyền cảm hứng về bản lĩnh sống độc lập, sự trung thực và lòng tự trọng.',
     tags: { mood: ['truyen-cam-hung', 'hoai-niem'], pace: 'sau' }
   },
@@ -190,8 +190,8 @@ const BOOKS = [
     sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
     year: '1925',
     coverTone: 'from-amber-100 to-skyMist',
-    summary: 'Bức tranh hoa lệ mà cô đơn về nước Mỹ thập niên 1920, xoay quanh những bữa tiệc xa hoa của triệu phú bí ẩn Jay Gatsby và giấc mơ không thành.',
-    detailSummary: 'Qua lời kể tinh tế của Nick Carraway, tiểu thuyết đặt ra câu hỏi về "Giấc mơ Mỹ", ảo vọng về quá khứ và cái giá của những kỳ vọng quá lớn.',
+    summary: 'Bức tranh hoa lệ mà cô đơn về nước Mỹ thập niên 1920, xoay quanh những bữa tiệc xa hoa của triệu phú bí ẩn Jay Gatsby.',
+    detailSummary: 'Qua lời kể tinh tế của Nick Carraway, tiểu thuyết đặt ra câu hỏi về "Giấc mơ Mỹ", ảo vọng về quá khứ và cái giá của kỳ vọng.',
     value: 'Ngòi bút giàu hình ảnh, nhịp truyện gọn gàng và mang lại nhiều suy ngẫm về giá trị sống.',
     tags: { mood: ['hoai-niem', 'to-mo'], pace: 'vua' }
   },
@@ -206,7 +206,7 @@ const BOOKS = [
     year: '1818',
     coverTone: 'from-emerald-50 to-slate-200',
     summary: 'Tác phẩm mở đường cho tiểu thuyết khoa học viễn tưởng về nhà khoa học Victor Frankenstein và sinh vật do chính anh tạo ra.',
-    detailSummary: 'Vượt xa một câu chuyện kỳ bí, Frankenstein chất vấn trách nhiệm của người sáng tạo, nỗi cô đơn của sự khác biệt và ranh giới giữa tham vọng với đạo đức.',
+    detailSummary: 'Frankenstein chất vấn trách nhiệm của người sáng tạo, nỗi cô đơn của sự khác biệt và ranh giới giữa tham vọng với đạo đức.',
     value: 'Kích thích tư duy về khoa học, đạo đức và sự đồng cảm với những cá thể lạc lõng.',
     tags: { mood: ['to-mo'], pace: 'vua' }
   },
@@ -221,7 +221,7 @@ const BOOKS = [
     year: '1844',
     coverTone: 'from-skySoft to-slate-200',
     summary: 'Bản anh hùng ca phiêu lưu lôi cuốn về Edmond Dantès — chàng thủy thủ bị phản bội, vượt ngục và trở lại dưới danh nghĩa Bá tước Monte Cristo.',
-    detailSummary: 'Với cốt truyện ngoạn mục, nhiều nút thắt bất ngờ và hệ thống nhân vật phong phú, tác phẩm dẫn dắt người đọc đi qua hành trình của công lý, sự tha thứ và hy vọng.',
+    detailSummary: 'Với cốt truyện ngoạn mục và hệ thống nhân vật phong phú, tác phẩm dẫn dắt qua hành trình của công lý, sự tha thứ và hy vọng.',
     value: 'Rèn sự kiên trì và suy ngẫm về ranh giới giữa công lý với sự buông bỏ.',
     tags: { mood: ['to-mo', 'truyen-cam-hung'], pace: 'sau' }
   },
@@ -235,13 +235,13 @@ const BOOKS = [
     sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
     year: '1876',
     coverTone: 'from-emerald-100 to-skySoft',
-    summary: 'Những trò nghịch ngợm lém lỉnh và chuyến phiêu lưu đầy tiếng cười của cậu bé Tom Sawyer bên dòng sông Mississippi yên bình.',
-    detailSummary: 'Với giọng văn hóm hỉnh và ấm áp, Mark Twain tái hiện trọn vẹn tinh thần tự do, trí tò mò và tình bạn trong sáng của tuổi học trò.',
+    summary: 'Những trò nghịch ngợm lém lỉnh và chuyến phiêu lưu đầy tiếng cười của cậu bé Tom Sawyer bên dòng sông Mississippi.',
+    detailSummary: 'Với giọng văn hóm hỉnh và ấm áp, Mark Twain tái hiện trọn vẹn tinh thần tự do và tình bạn trong sáng của tuổi học trò.',
     value: 'Mang lại năng lượng vui tươi, nhẹ nhàng và gợi nhớ những kỷ niệm tuổi thơ đẹp đẽ.',
     tags: { mood: ['nhe-nhang', 'to-mo'], pace: 'vua' }
   },
 
-  // --- 4 SÁCH HIỆN ĐẠI (CHỈ TÓM TẮT GIỚI THIỆU, KHÔNG CÓ LINK TOÀN VĂN) ---
+  // --- 4 SÁCH GIỚI THIỆU GỐC ---
   {
     id: 'nha-gia-kim',
     title: 'Nhà Giả Kim',
@@ -251,7 +251,7 @@ const BOOKS = [
     year: '1988',
     coverTone: 'from-amber-100 to-skySoft',
     summary: 'Hành trình đi tìm kho báu của chàng chăn cừu Santiago từ Tây Ban Nha đến Ai Cập, học cách lắng nghe ước mơ và dấu hiệu của cuộc đời.',
-    detailSummary: 'Viết như một truyện ngụ ngôn hiện đại, Nhà Giả Kim kể về việc dám bước ra khỏi vùng an toàn. Trên đường đi, Santiago nhận ra giá trị thật sự không chỉ nằm ở đích đến mà ở chính sự trưởng thành của bản thân.',
+    detailSummary: 'Viết như một truyện ngụ ngôn hiện đại, Nhà Giả Kim kể về việc dám bước ra khỏi vùng an toàn để trưởng thành.',
     value: 'Khơi dậy động lực theo đuổi ước mơ, sự kiên nhẫn và niềm tin vào hành trình riêng.',
     tags: { mood: ['truyen-cam-hung', 'to-mo'], pace: 'vua' }
   },
@@ -264,7 +264,7 @@ const BOOKS = [
     year: '1987',
     coverTone: 'from-slate-200 to-skyPale',
     summary: 'Bản tình ca man mác về ký ức tuổi trẻ, sự cô đơn và hành trình đối diện với mất mát của Toru Watanabe giữa Tokyo cuối thập niên 1960.',
-    detailSummary: 'Lấy cảm hứng từ một ca khúc của The Beatles, cuốn sách đan xen âm nhạc, văn học và những khoảng lặng nội tâm, tạo nên không gian văn chương trầm lắng đặc trưng của Murakami.',
+    detailSummary: 'Đan xen âm nhạc, văn học và những khoảng lặng nội tâm, tạo nên không gian văn chương trầm lắng đặc trưng của Murakami.',
     value: 'Mang lại trải nghiệm đọc sâu lắng, gợi suy tư về ký ức và sự đồng cảm.',
     tags: { mood: ['hoai-niem'], pace: 'sau' }
   },
@@ -277,7 +277,7 @@ const BOOKS = [
     year: '2010',
     coverTone: 'from-emerald-100 to-amber-100',
     summary: 'Những trang nhật ký tuổi thơ trong trẻo, hồn nhiên của hai anh em Thiều và Tường tại một làng quê nghèo ven biển miền Trung.',
-    detailSummary: 'Từ chuyện giận hờn nhỏ bé, trò chơi dân gian đến tình cảm gia đình ấm áp, cuốn sách nhẹ nhàng đưa người đọc trở về những ngày thơ bé đầy nắng gió và bao dung.',
+    detailSummary: 'Từ chuyện giận hờn nhỏ bé đến tình cảm gia đình ấm áp, cuốn sách nhẹ nhàng đưa người đọc trở về những ngày thơ bé.',
     value: 'Nuôi dưỡng tình anh em, tình làng nghĩa xóm và vẻ đẹp bình dị của tuổi thơ Việt Nam.',
     tags: { mood: ['nhe-nhang', 'hoai-niem'], pace: 'vua' }
   },
@@ -289,9 +289,218 @@ const BOOKS = [
     isPublicDomain: false,
     year: '2014',
     coverTone: 'from-creamDark to-skySoft',
-    summary: 'Tập hợp những câu chuyện ngắn hài hước, thẳng thắn về kỹ năng sống, tinh thần tự học và thái độ cầu tiến dành cho người trẻ Việt Nam.',
-    detailSummary: 'Bằng giọng văn dí dỏm và gần gũi, cuốn sách chia sẻ nhiều bài học thực tế về cách ứng xử, làm việc nhóm, ngoại ngữ và chuẩn bị hành trang bước vào đời.',
+    summary: 'Tập hợp những câu chuyện ngắn hài hước, thẳng thắn về kỹ năng sống, tinh thần tự học và thái độ cầu tiến dành cho người trẻ.',
+    detailSummary: 'Chia sẻ nhiều bài học thực tế về cách ứng xử, làm việc nhóm, ngoại ngữ và chuẩn bị hành trang bước vào đời.',
     value: 'Tiếp thêm năng lượng tích cực, tinh thần tự lập và ý thức rèn luyện bản thân mỗi ngày.',
     tags: { mood: ['truyen-cam-hung'], pace: 'ngan' }
+  },
+
+  // --- THÊM 15 CUỐN MỚI (TỔNG 35 CUỐN) ---
+  {
+    id: 'little-women',
+    title: 'Những Cô Gái Nhà March',
+    author: 'Louisa May Alcott',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/514',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1868',
+    coverTone: 'from-skyPale to-amber-100',
+    summary: 'Hành trình trưởng thành ấm áp của bốn chị em Meg, Jo, Beth và Amy giữa những biến cố gia đình và ước mơ riêng.',
+    detailSummary: 'Tác phẩm giàu hơi ấm gia đình, khắc họa rõ nét cá tính từng người chị em và tinh thần theo đuổi nghệ thuật, sự tử tế.',
+    value: 'Bồi đắp tình thân, sự bao dung và cảm hứng sống có lý tưởng.',
+    tags: { mood: ['nhe-nhang', 'truyen-cam-hung'], pace: 'sau' }
+  },
+  {
+    id: 'crime-and-punishment',
+    title: 'Tội Ác và Hình Phạt',
+    author: 'Fyodor Dostoevsky',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/2554',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1866',
+    coverTone: 'from-slate-200 to-creamDark',
+    summary: 'Khủng hoảng lương tâm và dằn vặt nội tâm của cựu sinh viên Raskolnikov tại Saint Petersburg sau một hành động vượt ranh giới đạo đức.',
+    detailSummary: 'Tiểu thuyết tâm lý sâu sắc đặt câu hỏi về công lý, sự cứu rỗi và trách nhiệm cá nhân trước lương tâm.',
+    value: 'Mở rộng chiều sâu tư duy tâm lý – triết học và khả năng phân tích nhân vật.',
+    tags: { mood: ['hoai-niem', 'to-mo'], pace: 'sau' }
+  },
+  {
+    id: 'dong-song-mien-que',
+    title: 'Dế Mèn Phiêu Lưu Ký',
+    author: 'Tô Hoài',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/D%E1%BA%BF_M%C3%A8n_phi%C3%AAu_l%C6%B0u_k%C3%BD',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1941',
+    coverTone: 'from-emerald-100 to-skySoft',
+    summary: 'Chuyến đi học làm người đầy bài học của chú Dế Mèn từ ngạo mạn, bồng bột đến biết sẻ chia và gắn kết muôn loài.',
+    detailSummary: 'Ngôn ngữ giàu hình ảnh, sinh động và gần gũi, phù hợp cho mọi lứa tuổi khi muốn đọc lại một tác phẩm kinh điển Việt Nam.',
+    value: 'Nhắc nhở về sự khiêm tốn, tinh thần đồng đội và lòng dũng cảm.',
+    tags: { mood: ['nhe-nhang', 'truyen-cam-hung'], pace: 'vua' }
+  },
+  {
+    id: 'nhung-ngay-tho-au',
+    title: 'Những Ngày Thơ Ấu',
+    author: 'Nguyên Hồng',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: true,
+    readUrl: 'https://vi.wikisource.org/wiki/Nh%E1%BB%AFng_ng%C3%A0y_th%C6%A1_%E1%BA%A5u',
+    sourceLabel: 'Wikisource Tiếng Việt',
+    year: '1938',
+    coverTone: 'from-skySoft to-skyPale',
+    summary: 'Hồi ký chan chứa tình mẫu tử và những rung động tuổi thơ nhiều tủi hờn nhưng sáng rực niềm thương mến.',
+    detailSummary: 'Từng trang viết chân thành giúp người đọc cảm nhận sức mạnh nâng đỡ của tình mẹ giữa nghịch cảnh.',
+    value: 'Nuôi dưỡng cảm xúc tinh tế và sự trân trọng tình cảm gia đình.',
+    tags: { mood: ['hoai-niem', 'nhe-nhang'], pace: 'ngan' }
+  },
+  {
+    id: 'dracula',
+    title: 'Dracula',
+    author: 'Bram Stoker',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/345',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1897',
+    coverTone: 'from-slate-200 to-skyMist',
+    summary: 'Tiểu thuyết kinh điển theo dạng thư tín – nhật ký xoay quanh hành trình đối đầu với bá tước Dracula.',
+    detailSummary: 'Cách kể chuyện đan xen nhiều góc nhìn tạo nhịp hồi hộp bền bỉ cho thể loại kinh dị – huyền bí cổ điển.',
+    value: 'Thưởng thức nghệ thuật xây dựng không khí và cấu trúc kể chuyện đa tuyến.',
+    tags: { mood: ['to-mo'], pace: 'sau' }
+  },
+  {
+    id: 'picture-of-dorian-gray',
+    title: 'Bức Chân Dung Của Dorian Gray',
+    author: 'Oscar Wilde',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: true,
+    readUrl: 'https://www.gutenberg.org/ebooks/174',
+    sourceLabel: 'Project Gutenberg (Bản tiếng Anh)',
+    year: '1890',
+    coverTone: 'from-amber-100 to-skyPale',
+    summary: 'Câu chuyện về cái giá của sắc đẹp vĩnh cửu khi bức chân dung gánh chịu mọi vết nhơ thay cho chủ nhân.',
+    detailSummary: 'Đầy những câu cách ngôn sắc sảo, tác phẩm đặt vấn đề về thẩm mỹ, đạo đức và sự tự dối mình.',
+    value: 'Khơi gợi đối thoại về nghệ thuật, danh vọng và trách nhiệm bản thân.',
+    tags: { mood: ['to-mo', 'hoai-niem'], pace: 'vua' }
+  },
+  {
+    id: '1984',
+    title: 'Một Không Tám Tư (1984)',
+    author: 'George Orwell',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: false,
+    year: '1949',
+    coverTone: 'from-slate-200 to-creamDark',
+    summary: 'Tiểu thuyết phản địa đàng nổi tiếng khắc họa xã hội bị giám sát toàn diện, ngôn ngữ bị bóp méo và khát vọng giữ sự thật.',
+    detailSummary: 'Một cột mốc của văn học chính luận – giả tưởng, buộc người đọc suy ngẫm về tự do tư tưởng và quyền lực thông tin.',
+    value: 'Rèn tư duy cảnh giác trước thông tin thao túng và giá trị của sự thật.',
+    tags: { mood: ['to-mo'], pace: 'sau' }
+  },
+  {
+    id: 'animal-farm',
+    title: 'Trại Súc Vật',
+    author: 'George Orwell',
+    category: 'Văn học nước ngoài',
+    isPublicDomain: false,
+    year: '1945',
+    coverTone: 'from-creamDark to-amber-100',
+    summary: 'Ngụ ngôn châm biếm ngắn gọn về quá trình tha hóa quyền lực trong một nông trại từng khởi đầu bằng lời hứa bình đẳng.',
+    detailSummary: 'Dễ đọc nhưng sắc bén, minh họa rõ cách khẩu hiệu có thể bị bẻ cong khi thiếu minh bạch.',
+    value: 'Giúp nhận diện sớm các nghịch lý quyền lực trong đời sống tập thể.',
+    tags: { mood: ['to-mo', 'truyen-cam-hung'], pace: 'ngan' }
+  },
+  {
+    id: 'atomic-habits',
+    title: 'Atomic Habits (Tóm tắt chủ đề thói quen)',
+    author: 'James Clear',
+    category: 'Tư duy & Đời sống',
+    isPublicDomain: false,
+    year: '2018',
+    coverTone: 'from-skySoft to-skyPale',
+    summary: 'Cách xây dựng hệ thống thói quen nhỏ lặp lại mỗi ngày để tạo ra thay đổi tích lũy bền vững thay vì phụ thuộc vào ý chí nhất thời.',
+    detailSummary: 'Tập trung vào môi trường, tín hiệu và sự cải thiện 1% đều đặn—rất hợp cho học sinh sắp xếp lịch học.',
+    value: 'Thực hành kỷ luật nhẹ nhàng và duy trì nhịp học tập dài hơi.',
+    tags: { mood: ['truyen-cam-hung'], pace: 'vua' }
+  },
+  {
+    id: 'deep-work',
+    title: 'Làm Việc Sâu',
+    author: 'Cal Newport',
+    category: 'Tư duy & Đời sống',
+    isPublicDomain: false,
+    year: '2016',
+    coverTone: 'from-skyMist to-skyPale',
+    summary: 'Nghệ thuật bảo vệ khoảng thời gian tập trung cao độ giữa môi trường đầy thông báo và xao nhãng.',
+    detailSummary: 'Đưa ra các khung giờ làm việc có chủ đích để nâng cao chất lượng đọc, viết và nghiên cứu.',
+    value: 'Cải thiện khả năng tập trung cho việc đọc sách dài và làm dự án.',
+    tags: { mood: ['truyen-cam-hung', 'to-mo'], pace: 'vua' }
+  },
+  {
+    id: 'dat-rung-phuong-nam',
+    title: 'Đất Rừng Phương Nam',
+    author: 'Đoàn Giỏi',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: false,
+    year: '1957',
+    coverTone: 'from-emerald-100 to-skyMist',
+    summary: 'Hành trình phiêu lưu của cậu bé An qua sông rạch, rừng tràm và chợ nổi Nam Bộ giàu nghĩa tình.',
+    detailSummary: 'Không chỉ là thiên nhiên trù phú, tác phẩm còn ghi lại sự hào sảng và bản lĩnh của con người vùng sông nước.',
+    value: 'Mở rộng hiểu biết địa lý – văn hóa vùng miền và tình yêu thiên nhiên.',
+    tags: { mood: ['to-mo', 'nhe-nhang'], pace: 'vua' }
+  },
+  {
+    id: 'mat-biec',
+    title: 'Mắt Biếc',
+    author: 'Nguyễn Nhật Ánh',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: false,
+    year: '1990',
+    coverTone: 'from-skySoft to-skyMist',
+    summary: 'Mối tình đơn phương kéo dài từ làng Đo Đo đến phố thị của Ngạn dành cho Hà Lan.',
+    detailSummary: 'Giọng kể dịu dàng, hoài niệm, khắc họa sự chênh vênh khi bước ra khỏi miền ký ức quen thuộc.',
+    value: 'Gợi sự đồng cảm với những cảm xúc trong trẻo nhưng nhiều tiếc nuối của tuổi trẻ.',
+    tags: { mood: ['hoai-niem'], pace: 'ngan' }
+  },
+  {
+    id: 'quoc-gia-khoi-nghiep',
+    title: 'Tư Duy Nhanh và Chậm (Góc nhìn nhận thức)',
+    author: 'Daniel Kahneman',
+    category: 'Tư duy & Đời sống',
+    isPublicDomain: false,
+    year: '2011',
+    coverTone: 'from-skyPale to-slate-200',
+    summary: 'Khám phá hai hệ thống tư duy của con người—phản xạ nhanh và suy xét chậm—để giảm bớt thiên kiến khi ra quyết định.',
+    detailSummary: 'Giúp nhận ra vì sao đôi khi ta tự tin thái quá hoặc dễ bị dẫn dắt bởi ấn tượng ban đầu.',
+    value: 'Nâng cao chất lượng phán đoán trong học tập và tranh luận.',
+    tags: { mood: ['to-mo'], pace: 'sau' }
+  },
+  {
+    id: 'thu-gui-cho-ai',
+    title: 'Tuổi Thơ Dữ Dội',
+    author: 'Phùng Quán',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: false,
+    year: '1988',
+    coverTone: 'from-amber-100 to-slate-200',
+    summary: 'Những thiếu niên liên lạc ở Huế với sự hồn nhiên, gan góc và lòng trung thành giữa khói lửa.',
+    detailSummary: 'Mỗi nhân vật nhỏ mang một nét riêng, khiến sự hy sinh và tình bạn trở nên rất đời và rất thật.',
+    value: 'Bồi đắp lòng quả cảm và sự trân trọng thế hệ đi trước.',
+    tags: { mood: ['hoai-niem', 'truyen-cam-hung'], pace: 'sau' }
+  },
+  {
+    id: 'nghe-thuat-lang-nghe',
+    title: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ',
+    author: 'Nguyễn Nhật Ánh',
+    category: 'Văn học Việt Nam',
+    isPublicDomain: false,
+    year: '2008',
+    coverTone: 'from-emerald-50 to-amber-100',
+    summary: 'Người lớn nhìn lại thế giới qua lăng kính trẻ thơ với những trò chơi tự chế và câu hỏi ngây thơ mà sắc sảo.',
+    detailSummary: 'Vừa vui tươi vừa nhắc nhở cách giữ một khoảng trời tưởng tượng giữa nhịp sống thực dụng.',
+    value: 'Mang lại sự thư giãn và góc nhìn nhân ái về giáo dục, trưởng thành.',
+    tags: { mood: ['nhe-nhang'], pace: 'ngan' }
   }
 ];
